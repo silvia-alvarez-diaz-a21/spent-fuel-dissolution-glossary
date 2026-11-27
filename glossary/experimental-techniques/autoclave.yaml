@@ -24,8 +24,12 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: leaching
-    relation: related-to
+    - {id: dissolution, relation: applied-to}
+    - {id: leaching, relation: applied-to}
+    - {id: hot-cell, relation: related-to}
+    - {id: oxidation-reduction-and-redox-conditions, relation: related-to}
+    - {id: young-cement-water, relation: related-to}
+    - {id: single-pass-flow-through, relation: see-also}
 
 # 4. Formula and Units
 formula: ""
