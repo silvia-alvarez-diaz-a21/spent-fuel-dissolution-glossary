@@ -32,16 +32,10 @@ pitfalls:
 
 # 3. Related Terms
 related_terms:
-  - id: post-irradiation-examination
-    relation: applied-to
-  - id: remote-manipulator
-    relation: has-part
-  - id: shielding
-    relation: has-part
-  - id: spent-fuel
-    relation: applied-to
-  - id: autoclave
-    relation: has-part
+    - {id: autoclave, relation: related-to}
+    - {id: dissolution, relation: related-to}
+    - {id: leaching, relation: related-to}
+    - {id: post-irradiation-examination, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
