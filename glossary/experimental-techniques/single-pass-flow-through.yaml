@@ -9,22 +9,23 @@ tags: [leaching, dissolution-rate, flow-through, experiment]
 status: draft
 
 # 2. Scientific Content
-definition: >-
-  A continuous-flow experimental set-up in which fresh solution is passed once through a reactor
-  containing a solid material, and the effluent is analysed to determine the dissolution or
-  release rate of the material.
+definition: "Leaching experiment in which fresh solution is pumped once through a reactor holding the solid sample and the outlet solution is analysed, giving the dissolution rate of the solid at steady state."
 
-description: >-
-  SPFT is used to study UO2 dissolution under controlled aqueous conditions by continuously
-  flowing solution over the fuel and measuring the dissolved uranium in the outlet solution.
+description: |
+  The sample (e.g. UO2 or doped UO2 powder) is held in a small reactor while a pump feeds fresh leaching solution at a controlled flow rate. The solution crosses the sample only once and is then collected, acidified and analysed (e.g. by ICP-MS). Because the solution is constantly renewed, concentrations stay far below the solubility limit and secondary phases do not form, so the outlet concentration reflects the dissolution rate and not a solubility equilibrium.
 
+  The flow rate is tested at several values. If the outlet concentration is inversely proportional to the flow rate, the system is at steady state and a flow rate in that range is used for the following runs. "Single pass" refers to the solution, not to the experiment: several SPFT runs can be done one after another (for example at different flow rates or pH), and several reactors can run in parallel.
 notes: []
 pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: leaching
-    relation: related-to
+    - {id: dissolution, relation: applied-to}
+    - {id: leaching, relation: applied-to}
+    - {id: pore-water, relation: related-to}
+    - {id: solubility, relation: related-to}
+    - {id: young-cement-water, relation: related-to}
+    - {id: autoclave, relation: see-also}
 
 # 4. Formula and Units
 formula: ""
