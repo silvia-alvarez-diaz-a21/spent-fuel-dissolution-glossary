@@ -28,12 +28,11 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: precipitation
-    relation: broader
-  - id: nucleation
-    relation: related-to
-  - id: sintering
-    relation: follows
+    - {id: precipitation, relation: broader}
+    - {id: sintering, relation: precedes}
+    - {id: adopt-fuel, relation: applied-to}
+    - {id: doping, relation: applied-to}
+    - {id: wet-coating-method, relation: see-also}
 
 # 4. Formula and Units
 formula: ""
