@@ -24,10 +24,17 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: volatile-products
-    relation: related-to
-  - id: precipitation
-    relation: related-to
+    - {id: bulk-diffusivity, relation: depends-on}
+    - {id: burnup, relation: depends-on}
+    - {id: linear-heat-generation-rate, relation: depends-on}
+    - {id: epsilon-particles, relation: influences}
+    - {id: grain-boundary-phase-nucleation, relation: influences}
+    - {id: instant-release-fraction, relation: influences}
+    - {id: grain-boundary-inventory, relation: precedes}
+    - {id: grey-phase, relation: precedes}
+    - {id: precipitation, relation: precedes}
+    - {id: grain-boundary, relation: related-to}
+    - {id: volatile-products, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
