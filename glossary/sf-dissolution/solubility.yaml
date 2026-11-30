@@ -27,10 +27,18 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: dissolution
-    relation: related-to
-  - id: precipitation
-    relation: opposite-of
+    - {id: oxidation-reduction-and-redox-conditions, relation: depends-on}
+    - {id: pore-water, relation: depends-on}
+    - {id: young-cement-water, relation: depends-on}
+    - {id: dissolution, relation: influences}
+    - {id: fiap, relation: influences}
+    - {id: leaching, relation: influences}
+    - {id: precipitation, relation: influences}
+    - {id: secondary-phase, relation: influences}
+    - {id: performance-assessment, relation: input-of}
+    - {id: actinides, relation: related-to}
+    - {id: lanthanides, relation: related-to}
+    - {id: single-pass-flow-through, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
