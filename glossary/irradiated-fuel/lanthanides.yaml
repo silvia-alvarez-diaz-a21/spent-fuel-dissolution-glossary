@@ -24,10 +24,13 @@ pitfalls:
 
 # 3. Related Terms
 related_terms:
-  - id: rare-earth-elements
-    relation: broader
-  - id: doping
-    relation: related-to
+    - {id: rare-earth-elements, relation: broader}
+    - {id: burnup, relation: depends-on}
+    - {id: defect-chemistry, relation: related-to}
+    - {id: dissolution, relation: related-to}
+    - {id: doping, relation: related-to}
+    - {id: solubility, relation: related-to}
+    - {id: actinides, relation: see-also}
 
 # 4. Formula and Units
 formula: ""
