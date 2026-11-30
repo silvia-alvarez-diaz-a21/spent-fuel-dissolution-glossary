@@ -23,16 +23,14 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: closed-porosity
-    relation: opposite-of
-  - id: porosity
-    relation: narrower
-  - id: sintering
-    relation: related-to
-  - id: densification
-    relation: related-to
-  - id: pore
-    relation: has-part
+    - {id: dissolution, relation: influences}
+    - {id: fission-gas-release, relation: influences}
+    - {id: instant-release-fraction, relation: influences}
+    - {id: sintering, relation: result-of}
+    - {id: closed-porosity, relation: opposite-of}
+    - {id: fuel-cracking, relation: related-to}
+    - {id: grain-edge-tunnel, relation: related-to}
+    - {id: pore-water, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
