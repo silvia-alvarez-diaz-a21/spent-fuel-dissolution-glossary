@@ -23,10 +23,16 @@ notes:
 pitfalls: []
 
 # 3. Related Terms
-related_terms:
-  - id: sintering
-    relation: related-to
-
+ related_terms:
+    - {id: burnup, relation: depends-on}
+    - {id: doping, relation: depends-on}
+    - {id: bulk-diffusivity, relation: influences}
+    - {id: dissolution, relation: influences}
+    - {id: epsilon-particles, relation: influences}
+    - {id: grey-phase, relation: influences}
+    - {id: sintering, relation: influences}
+    - {id: defect-chemistry, relation: related-to}
+    - {id: oxidation-reduction-and-redox-conditions, relation: related-to}
 # 4. Formula and Units
 formula: ""
 formula_variables: []
