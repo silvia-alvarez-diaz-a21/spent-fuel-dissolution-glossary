@@ -37,15 +37,11 @@ notes:
 pitfalls: []
 
 # 3. Related Terms
-related_terms:
-  - id: uranium-hexafluoride
-    relation: depends-on
-  - id: yellowcake
-    relation: follows
-  - id: uranium-conversion
-    relation: follows
-  - id: nuclear-fuel
-    relation: part-of
+ related_terms:
+    - {id: actinides, relation: related-to}
+    - {id: burnup, relation: related-to}
+    - {id: pellet, relation: related-to}
+    - {id: mixed-oxide-fuel, relation: see-also} 
 
 # 4. Formula and Units
 formula: ""
