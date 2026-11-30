@@ -30,12 +30,21 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: fuel-rod
-    relation: part-of
-  - id: cladding
-    relation: related-to
-  - id: nuclear-fuel
-    relation: broader
+    - {id: rod, relation: part-of}
+    - {id: grain, relation: has-part}
+    - {id: high-burnup-structure, relation: has-part}
+    - {id: sintering, relation: follows}
+    - {id: doping, relation: measured-by}
+    - {id: wet-coating-method, relation: measured-by}
+    - {id: accident-tolerant-fuel, relation: related-to}
+    - {id: adopt-fuel, relation: related-to}
+    - {id: cladding, relation: related-to}
+    - {id: enrichment, relation: related-to}
+    - {id: fuel-cracking, relation: related-to}
+    - {id: linear-heat-generation-rate, relation: related-to}
+    - {id: mixed-oxide-fuel, relation: related-to}
+    - {id: pellet-cladding-interaction, relation: related-to}
+    - {id: swelling, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
