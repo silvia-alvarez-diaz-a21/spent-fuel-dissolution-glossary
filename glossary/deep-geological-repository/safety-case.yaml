@@ -26,12 +26,12 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: post-closure-safety-assessment
-    relation: related-to
-  - id: performance-assessment
-    relation: related-to
-  - id: deep-geological-repository
-    relation: applied-to
+  -related_terms:
+    - {id: performance-assessment, relation: has-part}
+    - {id: post-closure-safety-assessment, relation: has-part}
+    - {id: multiple-barrier-system, relation: depends-on}
+    - {id: engineered-barrier-system, relation: depends-on}
+    - {id: final-disposal, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
