@@ -23,17 +23,16 @@ notes: []
 pitfalls: []
 
 # 3. Related Terms
-related_terms:
-  - id: grain-boundary
-    relation: related-to
-  - id: radionuclide-inventory
-    relation: broader
-  - id: instant-release-fraction
-    relation: related-to
-  - id: gap-inventory
-    relation: related-to
-  - id: spent-nuclear-fuel
-    relation: applied-to
+ related_terms:
+    - {id: pellet, relation: part-of}
+    - {id: bulk-of-the-grain, relation: has-part}
+    - {id: doping, relation: depends-on}
+    - {id: fission-gas-release, relation: influences}
+    - {id: sintering, relation: result-of}
+    - {id: electron-backscatter-diffraction, relation: measured-by}
+    - {id: adopt-fuel, relation: related-to}
+    - {id: grain-boundary, relation: related-to}
+    - {id: high-burnup-structure, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
