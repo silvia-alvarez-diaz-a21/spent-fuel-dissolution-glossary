@@ -21,12 +21,16 @@ notes: [characterized by the /grain size/, which is the average diameter of the 
 pitfalls: []
 
 # 3. Related Terms
-related_terms:
-  - id: grain-boundary
-    relation: related-to
-  - id: high-burnup-structure
-    relation: related-to
-
+ related_terms:
+    - {id: pellet, relation: part-of}
+    - {id: bulk-of-the-grain, relation: has-part}
+    - {id: doping, relation: depends-on}
+    - {id: fission-gas-release, relation: influences}
+    - {id: sintering, relation: result-of}
+    - {id: electron-backscatter-diffraction, relation: measured-by}
+    - {id: adopt-fuel, relation: related-to}
+    - {id: grain-boundary, relation: related-to}
+    - {id: high-burnup-structure, relation: related-to}
 # 4. Formula and Units
 formula: ""
 formula_variables: []
