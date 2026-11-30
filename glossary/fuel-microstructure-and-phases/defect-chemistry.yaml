@@ -26,18 +26,15 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: point-defect
-    relation: related-to
-  - id: oxygen-vacancy
-    relation: related-to
-  - id: defect-formation-energy
-    relation: related-to
-  - id: charge-compensation
-    relation: related-to
-  - id: doping
-    relation: related-to
-  - id: mass-action-law
-    relation: related-to
+    - {id: bulk-diffusivity, relation: influences}
+    - {id: dissolution, relation: influences}
+    - {id: transmission-electron-microscopy, relation: measured-by}
+    - {id: bulk-of-the-grain, relation: related-to}
+    - {id: burnup, relation: related-to}
+    - {id: doping, relation: related-to}
+    - {id: lanthanides, relation: related-to}
+    - {id: oxidation-reduction-and-redox-conditions, relation: related-to}
+    - {id: oxygen-potential, relation: related-to}
 
 # 4. Formula and Units
 formula: ""

@@ -17,7 +17,12 @@ notes: []
 pitfalls: []
 
 # 3. Related Terms
-related_terms: []
+ related_terms:
+    - {id: dissolution, relation: applied-to}
+    - {id: grain-boundary, relation: applied-to}
+    - {id: secondary-phase, relation: applied-to}
+    - {id: electron-backscatter-diffraction, relation: see-also}
+    - {id: transmission-electron-microscopy, relation: see-also}
 
 # 4. Formula and Units
 formula: ""
