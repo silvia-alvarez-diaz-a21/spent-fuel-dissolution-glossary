@@ -22,10 +22,20 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: grain
-    relation: related-to
-  - id: instant-release-fraction
-    relation: related-to
+    - {id: v-shaped-grain-boundaries, relation: narrower}
+    - {id: grain-edge-tunnel, relation: has-part}
+    - {id: dissolution, relation: influences}
+    - {id: fission-gas-release, relation: influences}
+    - {id: instant-release-fraction, relation: influences}
+    - {id: atomic-force-microscopy, relation: measured-by}
+    - {id: electron-backscatter-diffraction, relation: measured-by}
+    - {id: transmission-electron-microscopy, relation: measured-by}
+    - {id: epsilon-particles, relation: related-to}
+    - {id: fission-product-segregation, relation: related-to}
+    - {id: grain, relation: related-to}
+    - {id: grain-boundary-inventory, relation: related-to}
+    - {id: grain-boundary-phase-nucleation, relation: related-to}
+    - {id: bulk-diffusivity, relation: see-also}
 
 # 4. Formula and Units
 formula: ""
