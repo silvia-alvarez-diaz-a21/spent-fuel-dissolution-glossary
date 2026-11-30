@@ -24,13 +24,15 @@ notes:
 pitfalls: []
 
 # 3. Related Terms
-related_terms:
-  - id: grey-phase
-    relation: narrower
-  - id: precipitation
-    relation: related-to
-  - id: grain-boundary
-    relation: related-to
+ related_terms:
+    - {id: grey-phase, relation: narrower}
+    - {id: oxidation-reduction-and-redox-conditions, relation: depends-on}
+    - {id: solubility, relation: depends-on}
+    - {id: dissolution, relation: influences}
+    - {id: precipitation, relation: follows}
+    - {id: atomic-force-microscopy, relation: measured-by}
+    - {id: transmission-electron-microscopy, relation: measured-by}
+    - {id: pore-water, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
