@@ -24,16 +24,16 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: fission-gas-release
-    relation: related-to
-  - id: fission-products
-    relation: related-to
-  - id: fuel-deformation
-    relation: related-to
-  - id: burnup
-    relation: influences
-  - id: porosity
-    relation: related-to
+    - {id: burnup, relation: depends-on}
+    - {id: grain-boundary-phase-nucleation, relation: depends-on}
+    - {id: linear-heat-generation-rate, relation: depends-on}
+    - {id: pellet-cladding-interaction, relation: influences}
+    - {id: post-irradiation-examination, relation: measured-by}
+    - {id: closed-porosity, relation: related-to}
+    - {id: fission-gas-release, relation: related-to}
+    - {id: fuel-cracking, relation: related-to}
+    - {id: high-burnup-structure, relation: related-to}
+    - {id: pellet, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
