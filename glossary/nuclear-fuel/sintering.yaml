@@ -31,14 +31,16 @@ pitfalls:
 
 # 3. Related Terms
 related_terms:
-  - id: "densification"
-    relation: "related-to"
-  - id: "grain-growth"
-    relation: "related-to"
-  - id: "uo2-fuel-pellet"
-    relation: "part-of"
-  - id: "oxygen-potential"
-    relation: "related-to"
+  - {id: oxygen-potential, relation: depends-on}
+  - {id: adopt-fuel, relation: influences}
+  - {id: closed-porosity, relation: influences}
+  - {id: grain, relation: influences}
+  - {id: open-porosity, relation: influences}
+  - {id: pellet, relation: precedes}
+  - {id: coprecipitation, relation: follows}
+  - {id: doping, relation: follows}
+  - {id: wet-coating-method, relation: follows}
+  - {id: mixed-oxide-fuel, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
