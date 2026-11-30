@@ -24,16 +24,15 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: stress-corrosion-cracking
-    relation: narrower
-  - id: irradiation-assisted-stress-corrosion-cracking
-    relation: narrower
-  - id: corrosion
-    relation: related-to
-  - id: grain-boundary
-    relation: related-to
-  - id: material-degradation
-    relation: related-to
+    - {id: linear-heat-generation-rate, relation: depends-on}
+    - {id: dissolution, relation: influences}
+    - {id: fission-gas-release, relation: influences}
+    - {id: instant-release-fraction, relation: influences}
+    - {id: post-irradiation-examination, relation: measured-by}
+    - {id: open-porosity, relation: related-to}
+    - {id: pellet, relation: related-to}
+    - {id: pellet-cladding-interaction, relation: related-to}
+    - {id: swelling, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
