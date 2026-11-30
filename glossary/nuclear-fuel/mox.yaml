@@ -25,10 +25,11 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: enrichment
-    relation: see-also
-  - id: pellet
-    relation: related-to
+    - {id: actinides, relation: related-to}
+    - {id: burnup, relation: related-to}
+    - {id: pellet, relation: related-to}
+    - {id: sintering, relation: related-to}
+    - {id: enrichment, relation: see-also}
 
 # 4. Formula and Units
 formula: ""
