@@ -25,10 +25,10 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: nuclear-fuel
-    relation: narrower
-  - id: fuel-performance
-    relation: related-to
+    - {id: adopt-fuel, relation: narrower}
+    - {id: cladding, relation: related-to}
+    - {id: doping, relation: related-to}
+    - {id: pellet, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
