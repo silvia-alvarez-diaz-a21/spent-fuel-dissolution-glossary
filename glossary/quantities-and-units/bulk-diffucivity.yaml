@@ -24,17 +24,14 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: diffusion
-    relation: broader
-  - id: diffusivity
-    relation: related-to
-  - id: grain-boundary-diffusion
-    relation: related-to
-  - id: fission-gas-release
-    relation: influences
-  - id: high-burnup-structure
-    relation: related-to
-
+    - {id: defect-chemistry, relation: depends-on}
+    - {id: linear-heat-generation-rate, relation: depends-on}
+    - {id: oxygen-potential, relation: depends-on}
+    - {id: fission-gas-release, relation: influences}
+    - {id: fission-product-segregation, relation: influences}
+    - {id: grain-boundary-phase-nucleation, relation: influences}
+    - {id: bulk-of-the-grain, relation: related-to}
+    - {id: grain-boundary, relation: see-also}
 # 4. Formula and Units
 formula: ""
 formula_variables: []
