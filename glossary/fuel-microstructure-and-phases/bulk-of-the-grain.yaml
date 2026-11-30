@@ -21,13 +21,12 @@ notes: []
 pitfalls: []
 
 # 3. Related Terms
-related_terms:
-  - id: grain
-    relation: part-of
-  - id: grain-boundary
-    relation: related-to
-  - id: crystalline-structure
-    relation: related-to
+  related_terms:
+    - {id: grain, relation: part-of}
+    - {id: bulk-diffusivity, relation: related-to}
+    - {id: defect-chemistry, relation: related-to}
+    - {id: fission-gas-release, relation: related-to}
+    - {id: grain-boundary, relation: see-also}
 
 # 4. Formula and Units
 formula: ""
