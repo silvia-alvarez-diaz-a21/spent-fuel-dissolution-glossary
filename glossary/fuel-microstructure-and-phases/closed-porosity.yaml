@@ -21,17 +21,12 @@ notes: []
 pitfalls: []
 
 # 3. Related Terms
-related_terms:
-  - id: open-porosity
-    relation: opposite-of
-  - id: porosity
-    relation: narrower
-  - id: sintering
-    relation: related-to
-  - id: densification
-    relation: related-to
-  - id: pore
-    relation: has-part
+  related_terms:
+    - {id: swelling, relation: influences}
+    - {id: sintering, relation: result-of}
+    - {id: open-porosity, relation: opposite-of}
+    - {id: fission-gas-release, relation: related-to}
+    - {id: high-burnup-structure, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
