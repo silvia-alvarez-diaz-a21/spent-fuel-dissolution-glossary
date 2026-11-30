@@ -21,8 +21,10 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: lanthanides
-    relation: narrower
+    - {id: lanthanides, relation: narrower}
+    - {id: burnup, relation: depends-on}
+    - {id: defect-chemistry, relation: related-to}
+    - {id: doping, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
