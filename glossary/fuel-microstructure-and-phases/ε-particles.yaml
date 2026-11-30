@@ -22,7 +22,15 @@ notes: []
 pitfalls: []
 
 # 3. Related Terms
-related_terms: []
+related_terms:
+    - {id: burnup, relation: depends-on}
+    - {id: dissolution, relation: influences}
+    - {id: fission-product-segregation, relation: result-of}
+    - {id: precipitation, relation: result-of}
+    - {id: transmission-electron-microscopy, relation: measured-by}
+    - {id: grain-boundary, relation: related-to}
+    - {id: oxidation-reduction-and-redox-conditions, relation: related-to}
+    - {id: grey-phase, relation: see-also}
 
 # 4. Formula and Units
 formula: ""
