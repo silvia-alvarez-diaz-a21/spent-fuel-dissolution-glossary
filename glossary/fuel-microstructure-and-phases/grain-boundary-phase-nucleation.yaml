@@ -25,14 +25,13 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: grain-boundary
-    relation: applied-to
-  - id: nucleation
-    relation: broader
-  - id: grain-boundary-phase-junction
-    relation: related-to
-  - id: phase-transformation
-    relation: related-to
+    - {id: bulk-diffusivity, relation: depends-on}
+    - {id: fission-product-segregation, relation: depends-on}
+    - {id: fission-gas-release, relation: influences}
+    - {id: swelling, relation: influences}
+    - {id: grain-edge-tunnel, relation: precedes}
+    - {id: grain-boundary, relation: related-to}
+    - {id: precipitation, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
