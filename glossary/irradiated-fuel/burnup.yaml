@@ -61,7 +61,6 @@ references:
     type: website
     citation: >-
       ScienceDirect (n.d.). Burnup - an overview.
-    doi: ""
     url: ""
     pages: ""
 
@@ -71,5 +70,4 @@ created: "2026-11-12"
 updated: "2026-11-12"
 
 # 6. Other names
-synonyms:
-  - {label: "burn-up", type: spelling-variant, lang: en}
+synonyms: [burn-up, BU]

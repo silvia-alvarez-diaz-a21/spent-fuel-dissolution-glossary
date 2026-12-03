@@ -46,23 +46,22 @@ references:
     citation: >-
       Vazhappilly, T., Pathak, A.K. Structure, mechanical and thermo-physical properties of
       lanthanide fission product doped UO2 in U(V) state: A density functional study.
-    doi: ""
     url: ""
     pages: ""
+
   - id: wikipedia-lanthanide
     type: website
     citation: >-
       Wikipedia. Lanthanide.
-    doi: ""
     url: "https://en.wikipedia.org/wiki/Lanthanide"
     pages: ""
+    
   - id: eurad2-d8.1
     type: report
     citation: >-
       EURAD-2 (2025). Deliverable D8.1: SAREC initial state-of-the-art report. Work package 8,
       Release of safety relevant radionuclides from spent nuclear fuel under deep disposal
       conditions (SAREC).
-    doi: ""
     url: "https://www.ejp-eurad.eu/publications/eurad-2-d81-sarec-initial-sota"
     pages: ""
 

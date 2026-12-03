@@ -43,16 +43,14 @@ references:
     citation: >-
       NDA. Geological Disposal: Waste Package Evolution Status Report. NDA Report no.
       DSSC/451/01.
-    doi: ""
     url: ""
     pages: ""
+    
   - id: eurad2-d8.1
     type: report
     citation: >-
       EURAD-2 (2025). Deliverable D8.1: SAREC initial state-of-the-art report. Work package 8,
       Release of safety relevant radionuclides from spent nuclear fuel under deep disposal
-      conditions (SAREC).
-    doi: ""
     url: "https://www.ejp-eurad.eu/publications/eurad-2-d81-sarec-initial-sota"
     pages: ""
 
