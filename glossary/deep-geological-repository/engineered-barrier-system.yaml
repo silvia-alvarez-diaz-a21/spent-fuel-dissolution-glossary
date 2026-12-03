@@ -49,8 +49,7 @@ references:
     url: "https://www.ejp-eurad.eu/sites/default/files/2024-06/3_Engineered%20Barrier%20Systems_Theme_Overview.pdf"
     pages: ""
 
-authors:
-  - Stefanos Koutris
+authors: [Stefanos Koutris]
 reviewers: []
 created: "2026-11-18"
 updated: "2026-11-18"

@@ -44,17 +44,11 @@ units:
 # 5. References and Contributors
 references:
   - type: article
-    citation: "Mann, C., Ferrand, K., Liu, S., and Eskelsen, J. R. (2019). Influence of young cement water on the corrosion of the International Simple Glass. npj Materials Degradation."
-    doi: "10.1038/s41529-018-0059-9"
+    citation: "Mann, C., Ferrand, K., Liu, S., and Eskelsen, J. R. (2019). Influence of young cement water on the corrosion of the International Simple Glass.npj Materials       Degradation."  
     url: "https://www.nature.com/articles/s41529-018-0059-9"
     pages: ""
 
-authors:
-  - Stefanos Koutris
+authors: [Stefanos Koutris]
 reviewers: []
 created: "2026-11-17"
 updated: "2026-11-17"
-
-# 6. Other names
-synonyms: []
-translations: {}

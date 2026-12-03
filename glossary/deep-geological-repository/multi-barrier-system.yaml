@@ -48,8 +48,7 @@ references:
     url: "https://www.nwmo.ca/canadas-plan/multiple-barrier-system"
     pages: ""
 
-authors:
-  - Stefanos Koutris
+authors: [Stefanos Koutris]
 reviewers: []
 created: "2026-11-18"
 updated: "2026-11-18"

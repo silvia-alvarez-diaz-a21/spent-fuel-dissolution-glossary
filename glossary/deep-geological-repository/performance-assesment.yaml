@@ -51,8 +51,7 @@ references:
     url: "https://www.sciencedirect.com/science/article/abs/pii/S2352380824000960"
     pages: ""
 
-authors:
-  - Stefanos Koutris
+authors: [Stefanos Koutris]
 reviewers: []
 created: "2026-11-18"
 updated: "2026-11-18"
