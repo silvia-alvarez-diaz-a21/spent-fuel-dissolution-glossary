@@ -3,11 +3,7 @@ id: doping
 term: Doping
 abbreviation: ""
 category: nuclear-fuel
-tags:
-  - nuclear-fuel
-  - fuel-fabrication
-  - uranium-dioxide
-  - microstructure
+tags: [nuclear-fuel, fuel-fabrication, uranium-dioxide, microstructure]
 status: draft
 
 # 2. Scientific Content
@@ -65,11 +61,10 @@ references:
     citation: >
       Cleveland, M. W., Nelson, A., and Jossou, E.,
       Chromium-doped uranium dioxide fuels: A review.
-    doi: ""
     url: ""
     pages: ""
 
-authors: []
+authors: [Stefanos Koutris]
 reviewers: []
 created: "2026-11-16"
 updated: "2026-11-16"

@@ -46,20 +46,10 @@ units:
 references:
   - type: article
     citation: "Revista Nuclear España. (2025). Stress corrosion cracking in nuclear power plant components. CIEMAT."
-    doi: ""
     url: "https://www.revistanuclear.es/en/more/stress-corrosion-cracking-in-nuclear-power-plant-components/"
     pages: ""
 
-authors:
-  - Stefanos Koutris
+authors: [Stefanos Koutris]
 reviewers: []
 created: "2026-11-19"
 updated: "2026-11-19"
-
-# 6. Other names (optional)
-synonyms: []
-translations: {}
-
-# 7. Link to the SNF database (optional)
-db_mapping: []
-allowed_values: []

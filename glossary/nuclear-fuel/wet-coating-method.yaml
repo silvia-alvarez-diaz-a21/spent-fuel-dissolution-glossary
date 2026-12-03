@@ -42,15 +42,15 @@ references:
     citation: >-
       Costa, D.R. (2023). Development of Encapsulated UN-UO2 Accident Tolerant Fuel. KTH Royal
       Institute of Technology.
-    doi: ""
+    doi: ""   
     url: ""
     pages: ""
+
   - id: kegler
     type: article
     citation: >-
       Kegler, P. et al. Chromium Doped UO2-Based Ceramics: Synthesis and Characterization of
       Model Materials for Modern Nuclear Fuels.
-    doi: ""
     url: ""
     pages: ""
 

@@ -29,16 +29,11 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: pellet
-    relation: related-to
-  - id: cladding
-    relation: related-to
-  - id: fuel-failure
-    relation: related-to
-  - id: power-ramp
-    relation: related-to
-  - id: nuclear-fuel
-    relation: broader
+  - {id: pellet, relation: related-to}
+  - {id: cladding, relation: related-to}
+  - {id: fuel-failure, relation: related-to}
+  - {id: power-ramp, relation: related-to}
+  - {id: nuclear-fuel, relation: broader}
 
 # 4. Formula and Units
 formula: ""
@@ -52,7 +47,6 @@ units:
 references:
   - type: website
     citation: "Nuclear Power. Pellet-Cladding Interaction (PCI)."
-    doi: ""
     url: "https://www.nuclear-power.com/nuclear-power-plant/nuclear-fuel/fuel-assembly/fuel-cladding-cladding-tube/pellet-cladding-interaction-pci/"
     pages: ""
 
@@ -62,11 +56,3 @@ reviewers: []
 created: "2026-11-18"
 updated: "2026-11-18"
 
-# 6. Other names (optional)
-synonyms: []
-
-translations: {}
-
-# 7. Link to the SNF database (optional)
-db_mapping: []
-allowed_values: []
