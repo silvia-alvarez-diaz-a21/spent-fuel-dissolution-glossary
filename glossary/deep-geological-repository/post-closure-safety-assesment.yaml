@@ -47,18 +47,15 @@ units:
 references:
   - type: standard
     citation: "International Atomic Energy Agency (IAEA). (2011). Disposal of Radioactive Waste. Specific Safety Requirements No. SSR-5. IAEA, Vienna. STI/PUB/1449."
-    doi: ""
     url: "https://www-pub.iaea.org/mtcd/publications/pdf/pub1449_web.pdf"
     pages: ""
 
   - type: report
     citation: "Wittel, M., Alvestad, A., Baldwin, T., Buday, P., Feuerle, A., Juutilainen, P., Kilger, R., Payne, L., Rochman, D., Solans, V., Zeleznik, N., and Horvat, B. (2024). Initial SotA in demonstrating post-closure criticality safety. EURAD-2 Deliverable D17.1, Work Package 17: Criticality Safety for Final Disposal (CSFD). Final version, September 2025."
-    doi: ""
     url: "https://www.ejp-eurad.eu/sites/default/files/2026-01/EURAD2_WP17_CSFD_T02_01_D17_01_SOTA.pdf"
     pages: ""
 
-authors:
-  - Stefanos Koutris
+authors: [Stefanos Koutris]
 reviewers: []
 created: "2026-11-18"
 updated: "2026-11-18"
