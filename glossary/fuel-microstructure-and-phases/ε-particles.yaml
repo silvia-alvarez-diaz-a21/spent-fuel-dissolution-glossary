@@ -5,12 +5,7 @@ term: "Epsilon particles"
 abbreviation: "ε-particles"
 symbol: "ε"
 category: "fuel-microstructure-and-phases"
-tags:
-  - UO2
-  - nuclear-fuel
-  - noble-metals
-  - fission-products
-  - fuel-microstructure
+tags: [UO2, nuclear-fuel, noble-metals, fission-products, fuel-microstructure]
 status: draft
 
 # 2. Scientific Content
@@ -44,20 +39,11 @@ units:
 references:
   - type: "article"
     citation: "Eriksen, T. E., Shoesmith, D. W., & Jonsson, M. (2012). Radiation induced dissolution of UO2 based nuclear fuel – A critical review of predictive modelling approaches. Journal of Nuclear Materials, 420(1–3), 409–423."
-    doi: "10.1016/j.jnucmat.2011.10.027"
     url: "https://doi.org/10.1016/j.jnucmat.2011.10.027"
     pages: ""
 
-authors:
-  - "Stefanos Koutris"
+authors: [Stefanos Koutris]
 reviewers: []
 created: "2026-11-25"
 updated: "2026-11-25"
 
-# 6. Other names
-synonyms: []
-translations: {}
-
-# 7. Link to the SNF database
-db_mapping: []
-allowed_values: []

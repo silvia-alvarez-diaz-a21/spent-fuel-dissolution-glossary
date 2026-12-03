@@ -56,23 +56,22 @@ references:
     citation: >-
       Wiss, T. et al. Properties of the high burnup structure in nuclear light water reactor
       fuel.
-    doi: ""
     url: ""
     pages: ""
+
   - id: rondinella2010
     type: article
     citation: >-
       Rondinella, V.V., Wiss, T. (2010).
-    doi: ""
     url: ""
     pages: ""
+
   - id: eurad2-d8.1
     type: report
     citation: >-
       EURAD-2 (2025). Deliverable D8.1: SAREC initial state-of-the-art report. Work package 8,
       Release of safety relevant radionuclides from spent nuclear fuel under deep disposal
       conditions (SAREC).
-    doi: ""
     url: "https://www.ejp-eurad.eu/publications/eurad-2-d81-sarec-initial-sota"
     pages: ""
 
@@ -82,6 +81,5 @@ created: "2026-11-12"
 updated: "2026-11-12"
 
 # 6. Other names
-synonyms:
-  - {label: "rim structure", type: exact, lang: en}
-  - {label: "rim", type: narrower-usage, lang: en}
+synonyms: [rim structure]
+  

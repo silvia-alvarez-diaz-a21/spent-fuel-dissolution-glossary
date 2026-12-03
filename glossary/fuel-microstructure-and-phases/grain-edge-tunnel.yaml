@@ -46,20 +46,10 @@ units:
 references:
   - type: article
     citation: "Tonks, M., Andersson, D., Devanathan, R., Dubourg, R., El-Azab, A., Freyss, M., Iglesias, F., Kulacsy, K., Pastore, G., Phillpot, S. R. and Welland, M. (2018). Unit mechanisms of fission gas release: Current understanding and future needs. Journal of Nuclear Materials, 504, 300–317."
-    doi: "10.1016/j.jnucmat.2018.03.016"
     url: "https://cea.hal.science/cea-02063614/file/2018_Tonks_JNM504_GF.pdf"
     pages: "309–311"
 
-authors:
-  - Stefanos Koutris
+authors: [Stefanos Koutris]
 reviewers: []
 created: "2026-11-19"
 updated: "2026-11-19"
-
-# 6. Other names (optional)
-synonyms: []
-translations: {}
-
-# 7. Link to the SNF database (optional)
-db_mapping: []
-allowed_values: []

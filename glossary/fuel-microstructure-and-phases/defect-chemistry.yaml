@@ -48,20 +48,11 @@ units:
 references:
   - type: article
     citation: "Klein, A. and Sudarikov, D. The physics of defect chemistry and the chemistry of defect physics."
-    doi: ""
     url: ""
     pages: ""
 
-authors:
-  - Stefanos Koutris
+authors: [Stefanos Koutris]
 reviewers: []
 created: "2026-11-19"
 updated: "2026-11-19"
 
-# 6. Other names (optional)
-synonyms: []
-translations: {}
-
-# 7. Link to the SNF database (optional)
-db_mapping: []
-allowed_values: []

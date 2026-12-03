@@ -49,16 +49,15 @@ references:
     citation: >-
       Shirokiy, D. et al. Speciation and radiation stability of Cr and Ln grey-phases within
       Cr-doped (Ln,U)O2 spent fuel model materials.
-    doi: ""
     url: ""
     pages: ""
+
   - id: eurad2-d8.1
     type: report
     citation: >-
       EURAD-2 (2025). Deliverable D8.1: SAREC initial state-of-the-art report. Work package 8,
       Release of safety relevant radionuclides from spent nuclear fuel under deep disposal
       conditions (SAREC).
-    doi: ""
     url: "https://www.ejp-eurad.eu/publications/eurad-2-d81-sarec-initial-sota"
     pages: ""
 
@@ -68,5 +67,4 @@ created: "2026-11-12"
 updated: "2026-11-12"
 
 # 6. Other names
-synonyms:
-  - {label: "gray phase", type: spelling-variant, lang: en}
+synonyms: [gray phase]
