@@ -40,7 +40,6 @@ references: []
 # each item:
 #   - type: ""        # article, report, book, standard, thesis, website, database, glossary, training-course, other
 #     citation: ""    # full bibliographic reference (authors, year, title, journal/publisher, volume, pages)
-#     doi: ""         # e.g. 10.1016/S0022-3115(00)00392-5
 #     url: ""
 #     pages: ""       # relevant pages, sections or figures
 

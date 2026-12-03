@@ -46,7 +46,13 @@ units:
   other: []
 
 # 5. References and Contributors
-references: []
+references:
+  - type: technical-report
+    citation: "IAEA, Hot Cell Post-irradiation Examination and Poolside Inspection of Nuclear Fuel, Proceedings of the IAEA-HOTLAB Technical Meeting, Smolenice, Slovakia, 23–27 May 2011."
+    url: "https://www-pub.iaea.org/MTCD/Publications/PDF/TE_1693_CD_web.pdf"
+  - type: webpage
+    citation: "Wikipedia, Hot cell."
+    url: "https://en.wikipedia.org/wiki/Hot_cell"
 
 authors: [Stefanos Koutris]
 reviewers: []

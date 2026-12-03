@@ -69,6 +69,3 @@ synonyms:
     type: exact
 translations: {}
 
-# 7. Link to the SNF database
-db_mapping: []
-allowed_values: []
