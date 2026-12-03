@@ -46,12 +46,10 @@ units:
 references:
   - type: website
     citation: "ScienceDirect Topics. Coprecipitation. Physics and Astronomy."
-    doi: ""
     url: "https://www.sciencedirect.com/topics/physics-and-astronomy/coprecipitation"
     pages: ""
 
-authors:
-  - Stefanos Koutris
+authors: [Stefanos Koutris]
 reviewers: []
 created: "2026-11-18"
 updated: "2026-11-18"

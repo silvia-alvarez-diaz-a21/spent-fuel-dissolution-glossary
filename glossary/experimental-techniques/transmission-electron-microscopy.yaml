@@ -14,6 +14,14 @@ definition: >-
   specimen, allowing its internal microstructure, crystal structure, defects and local composition
   to be examined at very high spatial resolution.
 
+description: |-
+  Transmission electron microscopy (TEM) is a powerful technique for characterising the internal
+  structure of materials at the nanoscale. In TEM, a high-energy electron beam is transmitted through
+  an ultrathin specimen, and the interactions between the electrons and the sample produce an image
+  or diffraction pattern that can be recorded and analysed. TEM can provide information on crystal
+  structure, defects, grain boundaries, phase composition, and elemental distribution with high
+  spatial resolution.
+
 notes: []
 pitfalls: []
 
@@ -43,14 +51,12 @@ references:
     type: article
     citation: >-
       Thomas, L.E. et al. (1992). Microstructural analysis of LWR spent fuels at high burnup.
-    doi: ""
     url: ""
     pages: ""
   - id: nlr
     type: website
     citation: >-
       National Laboratory of the Rockies.
-    doi: ""
     url: ""
     pages: ""
 

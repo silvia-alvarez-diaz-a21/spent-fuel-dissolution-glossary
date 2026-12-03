@@ -15,6 +15,7 @@ description: |
   The sample (e.g. UO2 or doped UO2 powder) is held in a small reactor while a pump feeds fresh leaching solution at a controlled flow rate. The solution crosses the sample only once and is then collected, acidified and analysed (e.g. by ICP-MS). Because the solution is constantly renewed, concentrations stay far below the solubility limit and secondary phases do not form, so the outlet concentration reflects the dissolution rate and not a solubility equilibrium.
 
   The flow rate is tested at several values. If the outlet concentration is inversely proportional to the flow rate, the system is at steady state and a flow rate in that range is used for the following runs. "Single pass" refers to the solution, not to the experiment: several SPFT runs can be done one after another (for example at different flow rates or pH), and several reactors can run in parallel.
+
 notes: []
 pitfalls: []
 
@@ -41,7 +42,6 @@ references:
     citation: >-
       García-Gómez, S. Oxidative dissolution mechanism of both undoped and Gd2O3-doped UO2(s)
       at alkaline to hyperalkaline pH.
-    doi: ""
     url: ""
     pages: ""
 

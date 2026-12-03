@@ -40,26 +40,26 @@ units:
 
 # 5. References and Contributors
 references:
+
   - id: roth-skb
     type: report
     citation: >-
       Roth, O. et al. Autoclave experiments on spent fuel dissolution under hydrogen
       atmospheres. SKB Technical Report Series.
-    doi: ""
     url: ""
-    pages: ""
+    pages: "" 
+
   - id: miele
     type: website
     citation: >-
       Miele Professional.
-    doi: ""
     url: ""
     pages: ""
+
   - id: phc
     type: website
     citation: >-
       PHC Europe BV.
-    doi: ""
     url: ""
     pages: ""
 
