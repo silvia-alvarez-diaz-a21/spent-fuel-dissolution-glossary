@@ -17,15 +17,36 @@ description: >-
   indirect characterisation of the spent fuel composition, which is known not to be uniform across
   the fuel pellet.
 
-notes: []
+notes:
+  - "Fresh fuel: fuel that has not been irradiated in a reactor."
+  - "0 MWd/kgU: the burnup of fresh fuel."
+  - "Fuel cycle: the period of time during which a fuel assembly is irradiated in a reactor core, from the time it is loaded into the core until it is discharged."
+  - "High-burnup fuel: fuel that has been irradiated to a burnup of 45 MWd/kgU or higher."
+
+
+ 
 pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: high-burnup-structure
-    relation: related-to
-  - id: linear-heat-generation-rate
-    relation: related-to
+    - {id: actinides, relation: influences}
+    - {id: dissolution, relation: influences}
+    - {id: epsilon-particles, relation: influences}
+    - {id: fission-gas-release, relation: influences}
+    - {id: fission-product-segregation, relation: influences}
+    - {id: grey-phase, relation: influences}
+    - {id: high-burnup-structure, relation: influences}
+    - {id: instant-release-fraction, relation: influences}
+    - {id: lanthanides, relation: influences}
+    - {id: oxygen-potential, relation: influences}
+    - {id: rare-earth-elements, relation: influences}
+    - {id: swelling, relation: influences}
+    - {id: volatile-products, relation: influences}
+    - {id: post-irradiation-examination, relation: measured-by}
+    - {id: enrichment, relation: related-to}
+    - {id: linear-heat-generation-rate, relation: related-to}
+    - {id: mixed-oxide-fuel, relation: related-to}
+    - {id: rod, relation: related-to}
 
 # 4. Formula and Units
 formula: ""

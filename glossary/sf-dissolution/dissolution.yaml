@@ -25,12 +25,33 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: leaching
-    relation: related-to
-  - id: redox
-    relation: related-to
-  - id: solubility
-    relation: related-to
+    - {id: adopt-fuel, relation: depends-on}
+    - {id: burnup, relation: depends-on}
+    - {id: doping, relation: depends-on}
+    - {id: epsilon-particles, relation: depends-on}
+    - {id: fuel-cracking, relation: depends-on}
+    - {id: grain-boundary, relation: depends-on}
+    - {id: high-burnup-structure, relation: depends-on}
+    - {id: open-porosity, relation: depends-on}
+    - {id: oxidation-reduction-and-redox-conditions, relation: depends-on}
+    - {id: oxygen-potential, relation: depends-on}
+    - {id: pore-water, relation: depends-on}
+    - {id: secondary-phase, relation: depends-on}
+    - {id: solubility, relation: depends-on}
+    - {id: young-cement-water, relation: depends-on}
+    - {id: fiap, relation: influences}
+    - {id: performance-assessment, relation: input-of}
+    - {id: post-closure-safety-assessment, relation: input-of}
+    - {id: failed-fuel-container, relation: follows}
+    - {id: atomic-force-microscopy, relation: measured-by}
+    - {id: autoclave, relation: measured-by}
+    - {id: single-pass-flow-through, relation: measured-by}
+    - {id: precipitation, relation: opposite-of}
+    - {id: actinides, relation: related-to}
+    - {id: grey-phase, relation: related-to}
+    - {id: instant-release-fraction, relation: related-to}
+    - {id: lanthanides, relation: related-to}
+    - {id: leaching, relation: related-to}
 
 # 4. Formula and Units
 formula: ""

@@ -25,10 +25,15 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: secondary-phase
-    relation: broader
-  - id: precipitation
-    relation: result-of
+    - {id: secondary-phase, relation: broader}
+    - {id: burnup, relation: depends-on}
+    - {id: oxygen-potential, relation: depends-on}
+    - {id: instant-release-fraction, relation: influences}
+    - {id: precipitation, relation: result-of}
+    - {id: fission-product-segregation, relation: follows}
+    - {id: transmission-electron-microscopy, relation: measured-by}
+    - {id: dissolution, relation: related-to}
+    - {id: epsilon-particles, relation: see-also}
 
 # 4. Formula and Units
 formula: ""

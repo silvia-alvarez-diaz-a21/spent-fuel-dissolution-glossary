@@ -18,7 +18,17 @@ notes: []
 pitfalls: []
 
 # 3. Related Terms
-related_terms: []
+ related_terms:
+    - {id: defect-chemistry, relation: applied-to}
+    - {id: epsilon-particles, relation: applied-to}
+    - {id: grain-boundary, relation: applied-to}
+    - {id: grey-phase, relation: applied-to}
+    - {id: high-burnup-structure, relation: applied-to}
+    - {id: precipitation, relation: applied-to}
+    - {id: secondary-phase, relation: applied-to}
+    - {id: atomic-force-microscopy, relation: see-also}
+    - {id: electron-backscatter-diffraction, relation: see-also}
+    - {id: post-irradiation-examination, relation: see-also}
 
 # 4. Formula and Units
 formula: ""

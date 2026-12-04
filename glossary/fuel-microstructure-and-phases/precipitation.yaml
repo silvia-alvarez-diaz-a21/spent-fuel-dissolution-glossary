@@ -10,7 +10,7 @@ status: draft
 
 # 2. Scientific Content
 definition: >-
-  Formation of precipitates when segregated non-volatile elements exceed their solubility limits
+  Formation of precipitates (solid formations-phases) when segregated non-volatile elements exceed their solubility limits
   in the UO2 lattice.
 
 description: >-
@@ -24,13 +24,17 @@ notes:
 pitfalls: []
 
 # 3. Related Terms
-related_terms:
-  - id: fission-product-segregation
-    relation: depends-on
-  - id: secondary-phase
-    relation: related-to
-  - id: solubility
-    relation: opposite-of
+ related_terms:
+    - {id: coprecipitation, relation: narrower}
+    - {id: oxidation-reduction-and-redox-conditions, relation: depends-on}
+    - {id: solubility, relation: depends-on}
+    - {id: epsilon-particles, relation: influences}
+    - {id: grey-phase, relation: influences}
+    - {id: secondary-phase, relation: precedes}
+    - {id: fission-product-segregation, relation: follows}
+    - {id: transmission-electron-microscopy, relation: measured-by}
+    - {id: dissolution, relation: opposite-of}
+    - {id: grain-boundary-phase-nucleation, relation: related-to}
 
 # 4. Formula and Units
 formula: ""

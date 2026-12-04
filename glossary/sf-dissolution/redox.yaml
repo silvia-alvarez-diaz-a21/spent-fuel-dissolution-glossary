@@ -2,7 +2,7 @@
 
 # 1. Basic Information
 id: redox
-term: Oxidation, reduction and redox conditions
+term: Oxidation and reduction conditions
 abbreviation: ""
 category: sf-dissolution
 tags: [redox, oxidation, reduction, chemistry]
@@ -29,8 +29,16 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: dissolution
-    relation: related-to
+    - {id: dissolution, relation: influences}
+    - {id: leaching, relation: influences}
+    - {id: precipitation, relation: influences}
+    - {id: secondary-phase, relation: influences}
+    - {id: solubility, relation: influences}
+    - {id: actinides, relation: related-to}
+    - {id: engineered-barrier-system, relation: related-to}
+    - {id: epsilon-particles, relation: related-to}
+    - {id: oxygen-potential, relation: related-to}
+    - {id: pore-water, relation: related-to}
 
 # 4. Formula and Units
 formula: ""

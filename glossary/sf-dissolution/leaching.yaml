@@ -36,16 +36,17 @@ pitfalls:
 
 # 3. Related Terms
 related_terms:
-  - id: dissolution
-    relation: related-to
-  - id: leachant
-    relation: depends-on
-  - id: instant-release-fraction
-    relation: related-to
-  - id: matrix-dissolution-rate
-    relation: related-to
-  - id: deep-geological-repository
-    relation: related-to
+    - {id: oxidation-reduction-and-redox-conditions, relation: depends-on}
+    - {id: pore-water, relation: depends-on}
+    - {id: solubility, relation: depends-on}
+    - {id: fiap, relation: influences}
+    - {id: failed-fuel-container, relation: follows}
+    - {id: autoclave, relation: measured-by}
+    - {id: single-pass-flow-through, relation: measured-by}
+    - {id: dissolution, relation: related-to}
+    - {id: hot-cell, relation: related-to}
+    - {id: instant-release-fraction, relation: related-to}
+    - {id: young-cement-water, relation: related-to}
 
 # 4. Formula and Units
 formula: ""

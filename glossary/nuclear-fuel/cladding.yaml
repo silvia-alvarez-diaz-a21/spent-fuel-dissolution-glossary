@@ -24,18 +24,19 @@ description: >
   are selected for their mechanical strength, corrosion resistance and
   compatibility with the reactor operating environment.
 
-notes: []
+notes: 
+ >-
+ closed fuel gap: occurs when the space between the cylindrical fuel pellets and the surrounding metal cladding tube disappears, bringing them into direct physical contact.
 pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: fuel-rod
-    relation: part-of
-  - id: nuclear-fuel
-    relation: related-to
-  - id: fuel-assembly
-    relation: part-of
-
+    - {id: rod, relation: part-of}
+    - {id: post-irradiation-examination, relation: measured-by}
+    - {id: accident-tolerant-fuel, relation: related-to}
+    - {id: pellet, relation: related-to}
+    - {id: pellet-cladding-interaction, relation: related-to}
+    - {id: plenum, relation: related-to}
 # 4. Formula and Units
 formula: ""
 formula_variables: []

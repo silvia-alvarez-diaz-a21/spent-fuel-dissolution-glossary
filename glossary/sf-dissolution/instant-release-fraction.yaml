@@ -24,14 +24,24 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: fission-gas-release
-    relation: related-to
-  - id: grain-boundary
-    relation: related-to
-  - id: leaching
-    relation: related-to
-  - id: fiap
-    relation: related-to
+    - {id: burnup, relation: depends-on}
+    - {id: fission-gas-release, relation: depends-on}
+    - {id: fission-product-segregation, relation: depends-on}
+    - {id: fuel-cracking, relation: depends-on}
+    - {id: grain-boundary, relation: depends-on}
+    - {id: grain-boundary-inventory, relation: depends-on}
+    - {id: grain-edge-tunnel, relation: depends-on}
+    - {id: grey-phase, relation: depends-on}
+    - {id: high-burnup-structure, relation: depends-on}
+    - {id: open-porosity, relation: depends-on}
+    - {id: volatile-products, relation: depends-on}
+    - {id: performance-assessment, relation: input-of}
+    - {id: post-closure-safety-assessment, relation: input-of}
+    - {id: failed-fuel-container, relation: follows}
+    - {id: actinides, relation: related-to}
+    - {id: dissolution, relation: related-to}
+    - {id: leaching, relation: related-to}
+    - {id: fiap, relation: see-also}
 
 # 4. Formula and Units
 formula: ""

@@ -22,8 +22,11 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: doping
-    relation: related-to
+    - {id: sintering, relation: precedes}
+    - {id: pellet, relation: applied-to}
+    - {id: doping, relation: related-to}
+    - {id: adopt-fuel, relation: see-also}
+    - {id: coprecipitation, relation: see-also}
 
 # 4. Formula and Units
 formula: ""

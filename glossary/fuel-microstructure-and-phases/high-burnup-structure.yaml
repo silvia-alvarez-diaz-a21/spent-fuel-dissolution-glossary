@@ -29,11 +29,18 @@ notes: []
 pitfalls: []
 
 # 3. Related Terms
-related_terms:
-  - id: burnup
-    relation: related-to
-  - id: grain
-    relation: related-to
+ related_terms:
+    - {id: pellet, relation: part-of}
+    - {id: closed-porosity, relation: has-part}
+    - {id: dissolution, relation: influences}
+    - {id: fission-gas-release, relation: influences}
+    - {id: instant-release-fraction, relation: influences}
+    - {id: burnup, relation: result-of}
+    - {id: electron-backscatter-diffraction, relation: measured-by}
+    - {id: post-irradiation-examination, relation: measured-by}
+    - {id: transmission-electron-microscopy, relation: measured-by}
+    - {id: grain, relation: related-to}
+    - {id: swelling, relation: related-to}
 
 # 4. Formula and Units
 formula: ""

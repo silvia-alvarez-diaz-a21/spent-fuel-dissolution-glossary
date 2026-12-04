@@ -21,10 +21,13 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: fission-gas-release
-    relation: related-to
-  - id: fission-product-segregation
-    relation: related-to
+    - {id: burnup, relation: depends-on}
+    - {id: linear-heat-generation-rate, relation: depends-on}
+    - {id: instant-release-fraction, relation: influences}
+    - {id: fission-gas-release, relation: related-to}
+    - {id: fission-product-segregation, relation: related-to}
+    - {id: grain-boundary-inventory, relation: related-to}
+    - {id: plenum, relation: related-to}
 
 # 4. Formula and Units
 formula: ""

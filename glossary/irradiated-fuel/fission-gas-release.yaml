@@ -25,10 +25,24 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: instant-release-fraction
-    relation: related-to
-  - id: volatile-products
-    relation: related-to
+    - {id: adopt-fuel, relation: depends-on}
+    - {id: bulk-diffusivity, relation: depends-on}
+    - {id: burnup, relation: depends-on}
+    - {id: fuel-cracking, relation: depends-on}
+    - {id: grain, relation: depends-on}
+    - {id: grain-boundary, relation: depends-on}
+    - {id: grain-boundary-phase-nucleation, relation: depends-on}
+    - {id: grain-edge-tunnel, relation: depends-on}
+    - {id: high-burnup-structure, relation: depends-on}
+    - {id: linear-heat-generation-rate, relation: depends-on}
+    - {id: open-porosity, relation: depends-on}
+    - {id: instant-release-fraction, relation: influences}
+    - {id: post-irradiation-examination, relation: measured-by}
+    - {id: grain-boundary-inventory, relation: related-to}
+    - {id: pellet-cladding-interaction, relation: related-to}
+    - {id: plenum, relation: related-to}
+    - {id: swelling, relation: related-to}
+    - {id: volatile-products, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
