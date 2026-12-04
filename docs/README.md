@@ -54,15 +54,15 @@ Each `_category.yaml` has `id` (the folder name), `name`, `description`, `order`
 
 The sections follow `templates/term.yaml`:
 
-| Section | Fields | Used for |
-|---|---|---|
-| 1. Basic information | `id`, `term`, `abbreviation`, `symbol`, `category`, `tags`, `status`, `replaced_by` | stable API key, display, search, review workflow |
-| 2. Scientific content | `definition`, `description`, `notes`, `pitfalls` | tooltips (definition), help pages (description) |
-| 3. Related terms | `related_terms`: list of `{id, relation}` (related-to, broader, narrower, part-of, has-part, depends-on, input-of, result-of, measured-by, influences, applied-to, precedes, follows, see-also, opposite-of) | navigation, thesaurus export (SKOS) |
-| 4. Formula and units | `formula`, `formula_variables`, `units` (`si`, `db`, `other`), `typical_range` | data entry validation, unit conversion, plausibility checks |
-| 5. References and contributors | `references` (type, citation, DOI, URL, pages), `standards`, `examples`, `authors`, `reviewers`, `created`, `updated`, `history` | traceability and review |
-| 6. Other names (optional) | `synonyms` (typed: exact, abbreviation, spelling-variant, deprecated…), `translations` | search and matching of free text to a term |
-| 7. Link to the SNF database (optional) | `db_mapping` (table, field, Excel header), `allowed_values` | link from each DB column to its definition and back |
+| Section                                | Fields                                                                                                                                                                                                           | Used for                                                    |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| 1. Basic information                   | `id`, `term`, `abbreviation`, `symbol`, `category`, `tags`, `status`, `replaced_by`                                                                                                              | stable API key, display, search, review workflow            |
+| 2. Scientific content                  | `definition`, `description`, `notes`, `pitfalls`                                                                                                                                                         | tooltips (definition), help pages (description)             |
+| 3. Related terms                       | `related_terms`: list of `{id, relation}` (related-to, broader, narrower, part-of, has-part, depends-on, input-of, result-of, measured-by, influences, applied-to, precedes, follows, see-also, opposite-of) | navigation, thesaurus export (SKOS)                         |
+| 4. Formula and units                   | `formula`, `formula_variables`, `units` (`si`, `db`, `other`), `typical_range`                                                                                                                     | data entry validation, unit conversion, plausibility checks |
+| 5. References and contributors         | `references` (type, citation, DOI, URL, pages), `standards`, `examples`, `authors`, `reviewers`, `created`, `updated`, `history`                                                                 | traceability and review                                     |
+| 6. Other names (optional)              | `synonyms` (typed: exact, abbreviation, spelling-variant, deprecated…), `translations`                                                                                                                      | search and matching of free text to a term                  |
+| 7. Link to the SNF database (optional) | `db_mapping` (table, field, Excel header), `allowed_values`                                                                                                                                                  | link from each DB column to its definition and back         |
 
 Required: `id`, `term`, `category`, `definition`. An empty `authors` list is reported as a warning. An
 `approved` term also needs a reviewer and at least one reference or standard.
@@ -82,6 +82,7 @@ py -3 -m venv .venv
 ```
 
 `validate` checks each file against the JSON Schema, and also:
+
 - `id` equals the file name, `category` equals the folder;
 - ids are unique, and every folder has a `_category.yaml`;
 - related terms point to existing terms (a warning while those terms are not written yet), and
@@ -97,14 +98,14 @@ py -3 -m venv .venv
 
 `build` writes `dist/` (not versioned), which can be served as static files or loaded by a web service:
 
-| File | Content | Typical endpoint |
-|---|---|---|
-| `glossary.json` | all terms + category tree | `GET /glossary` |
-| `categories.json` | category tree with the ids of its terms | `GET /categories` |
-| `terms/<id>.json` | one term | `GET /terms/{id}` |
-| `index_labels.json` | lower-case label, abbreviation or synonym → term ids | `GET /lookup?label=fiap` |
-| `index_db_fields.json` | `table.field` → term ids | `GET /db-fields/{table}.{field}` (help text in snf-db-app) |
-| `glossary.skos.jsonld` | the glossary as a SKOS thesaurus (W3C standard, JSON-LD) | linked data, import in vocabulary tools |
+| File                     | Content                                                  | Typical endpoint                                             |
+| ------------------------ | -------------------------------------------------------- | ------------------------------------------------------------ |
+| `glossary.json`        | all terms + category tree                                | `GET /glossary`                                            |
+| `categories.json`      | category tree with the ids of its terms                  | `GET /categories`                                          |
+| `terms/<id>.json`      | one term                                                 | `GET /terms/{id}`                                          |
+| `index_labels.json`    | lower-case label, abbreviation or synonym → term ids    | `GET /lookup?label=fiap`                                   |
+| `index_db_fields.json` | `table.field` → term ids                              | `GET /db-fields/{table}.{field}` (help text in snf-db-app) |
+| `glossary.skos.jsonld` | the glossary as a SKOS thesaurus (W3C standard, JSON-LD) | linked data, import in vocabulary tools                      |
 
 The term `id` is the stable key: it never changes once a term is approved (deprecate it and use
 `replaced_by` instead). `schema/term.schema.json` can be used as the response model of the API.
