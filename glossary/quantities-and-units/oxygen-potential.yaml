@@ -11,15 +11,21 @@ status: draft
 # 2. Scientific Content
 definition: >-
   The thermodynamic driving force for oxygen diffusion in a multicomponent system, expressed as
-  the partial molar Gibbs free energy of oxygen.
+  the partial molar Gibbs free energy of oxygen. When this value isnegative, oxygen is released from the system; when it is positive, oxygen is absorbed by the system.
 
 description: >-
   It determines oxygen redistribution, influencing local chemical reactions, fuel decomposition
-  and dissolution rates.
+  and dissolution rates. Oxygen potential is a measure of the tendency of a material to either gain or lose oxygen. It is an important parameter in understanding the behavior of materials in various chemical environments, particularly in high-temperature applications such as nuclear fuel. 
 
-notes:
-  - >-
-    Example: a sintering atmosphere of Ar/4% H2 with an oxygen potential of -510 kJ/mol O2.
+notes: >-
+- when ΔG < 0 : Spontaneous (thermodynamically favorable) forward process
+- when ΔG = 0 : System is at equilibrium
+- when ΔG > 0 : Non-spontaneous forward process
+
+  
+  Oxidation and reduction reactions are chemical reactions in which the oxidation state of atoms is changed, typically involving the transfer of electrons. Oxidation refers to the loss of electrons, while reduction refers to the gain of electrons. Oxygen potential is closely related to these reactions, as it can influence the direction and extent of oxidation and reduction processes in a material.
+ 
+  
 pitfalls: []
 
 # 3. Related Terms
@@ -33,13 +39,21 @@ pitfalls: []
     - {id: sintering, relation: influences}
     - {id: defect-chemistry, relation: related-to}
     - {id: oxidation-reduction-and-redox-conditions, relation: related-to}
-# 4. Formula and Units
-formula: ""
-formula_variables: []
+  # 4. Formula and Units
+  
+formula: "ΔG = ΔH - TΔS" 
+formula_variables:
+    - symbol: "ΔG"
+      description: "Change in Gibbs free energy"
+    - symbol: "ΔH"
+      description: "Change in enthalpy"
+    - symbol: "T"
+      description: "Absolute temperature"
+    - symbol: "ΔS"
+      description: "Change in entropy"
 units:
-  si: "J/mol"
-  other: ["kJ/mol O2"]
-
+si: "J/mol"
+other: ["kJ/mol O2"]
 # 5. References and Contributors
 references:
   - id: piro
