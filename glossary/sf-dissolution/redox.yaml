@@ -55,14 +55,13 @@ references:
       EURAD-2 (2025). Deliverable D8.1: SAREC initial state-of-the-art report. Work package 8,
       Release of safety relevant radionuclides from spent nuclear fuel under deep disposal
       conditions (SAREC).
-    doi: ""
     url: "https://www.ejp-eurad.eu/publications/eurad-2-d81-sarec-initial-sota"
     pages: ""
+
   - id: wikipedia-redox
     type: website
     citation: >-
       Wikipedia. Redox.
-    doi: ""
     url: "https://en.wikipedia.org/wiki/Redox"
     pages: ""
 
@@ -72,7 +71,4 @@ created: "2026-11-12"
 updated: "2026-11-12"
 
 # 6. Other names
-synonyms:
-  - {label: "redox conditions", type: narrower-usage, lang: en}
-  - {label: "oxidation", type: narrower-usage, lang: en}
-  - {label: "reduction", type: narrower-usage, lang: en}
+synonyms: [redox conditions, oxidation, reduction] 
