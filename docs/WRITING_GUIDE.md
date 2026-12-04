@@ -23,6 +23,7 @@ py -3 -m venv .venv
    ```
    .venv\Scripts\python -m glossary_tools new sf-dissolution leachant
    ```
+
    This creates `glossary/sf-dissolution/leachant.yaml` with the `id`, the category and the dates
    already filled in.
 4. Fill it in following the comments of the template. `templates/term.example.yaml` is a complete example, and
@@ -31,6 +32,7 @@ py -3 -m venv .venv
    ```
    .venv\Scripts\python -m glossary_tools validate
    ```
+
    **Errors** must be fixed. **Warnings** are normal while terms are missing: for example,
    "related term 'x' is not a term yet" disappears once the term `x` is written.
 
@@ -60,12 +62,12 @@ py -3 -m venv .venv
 
 ## 4. Status and review
 
-| Status | When |
-|---|---|
-| `draft` | being written |
-| `review` | finished, waiting for review |
-| `approved` | reviewed: needs at least one reviewer in `reviewers` and one reference or standard |
-| `deprecated` | no longer used: give the term that replaces it in `replaced_by` |
+| Status         | When                                                                                 |
+| -------------- | ------------------------------------------------------------------------------------ |
+| `draft`      | being written                                                                        |
+| `review`     | finished, waiting for review                                                         |
+| `approved`   | reviewed: needs at least one reviewer in `reviewers` and one reference or standard |
+| `deprecated` | no longer used: give the term that replaces it in `replaced_by`                    |
 
 On every edit, update `updated` and add a line to `history`. The `id` of an approved term never changes,
 because the APIs use it as the key.

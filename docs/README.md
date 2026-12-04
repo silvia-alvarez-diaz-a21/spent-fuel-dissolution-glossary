@@ -1,16 +1,12 @@
 # Spent Fuel Dissolution Glossary
 
-Controlled vocabulary for the spent nuclear fuel leaching database
-([snf-db-app](../spent_nuclear_fuel_db/snf-db-app)): what each concept of a spent fuel leaching or dissolution
-experiment means, its synonyms, units, typical values, where it is stored in the database and which
-references support it.
+## Project purpose
 
-- **One file = one term** (`glossary/<category>/<sub-category>/<id>.yaml`).
-- **One folder = one category**, described by its `_category.yaml`.
-- Plain YAML, validated against a JSON Schema and compiled to JSON, so it can be served by an API without
-  changes.
+The **Spent Fuel Dissolution Glossary** is a controlled vocabulary developed to support the spent nuclear fuel leaching and dissolution database ([snf-db-app](../spent_nuclear_fuel_db/snf-db-app)). Its purpose is to establish a consistent and structured definition of the scientific concepts, parameters, and terminology used to describe spent nuclear fuel dissolution experiments.
 
-## Project context
+The glossary provides standardized definitions of the terms used throughout the database, including their abbreviations, synonyms, units, relevant equations, typical values, and supporting references. It also documents how individual concepts relate to experimental measurements and how they are represented and stored within the database.
+
+By providing a common terminology and consistent descriptions, the glossary aims to improve data interpretation, consistency, traceability, and interoperability across experimental datasets originating from different sources and research activities. It serves as a reference for both database users and developers, helping ensure that experimental information is described and interpreted consistently.
 
 This glossary is part of the work of **SAREC** (*Release of safety relevant radionuclides from spent nuclear
 fuel under deep disposal conditions*), work package 8 of **EURAD-2**, the European Partnership on Radioactive
@@ -29,51 +25,107 @@ Created and maintained by **[Amphos 21](https://amphos21.com)** as a partner of 
 How to write and review terms: [docs/WRITING_GUIDE.md](docs/WRITING_GUIDE.md).
 Candidate terms not written yet, with working notes and sources: [docs/TERM_BACKLOG.md](docs/TERM_BACKLOG.md).
 
-## Layout
+## Glossary organization and repository structure
+
+The glossary follows a hierarchical structure designed to facilitate the organization, maintenance, validation, and retrieval of terminology. It is organized into categories and individual term entries, with standardized YAML files defining the content and JSON Schemas ensuring structural consistency.
+
+### Glossary organization
+
+- **One file = one term:** Each term is stored in an individual YAML file following the structure `glossary/category/id.yaml`.
+- **One folder = one category:** Each category has its own directory under `glossary/`, documented by an `_category.yaml` file.
+- **Standardized YAML format:** Term entries follow a common structure defined by a JSON Schema, ensuring consistency across the glossary.
+- **Validation and compilation:** YAML entries are validated against their respective JSON Schemas and compiled into JSON, allowing the resulting glossary data to be served through an API without additional structural transformations.
+
+Each category is described by an `_category.yaml` file containing its `id` (matching the folder name), `name`, `description`, `order`, `translations`, and `source` (references supporting the category description). The `order` field determines the category listing order.
+
+The current glossary includes the following categories:
+
+- `deep-geological-repository`
+- `experimental-techniques`
+- `fuel-microstructure-and-phases`
+- `irradiated-fuel`
+- `nuclear-fuel`
+- `quantities-and-units`
+- `sf-dissolution`
+
+### Repository layout
+
+The repository is organized into the following directories and files:
 
 ```
-glossary/                    the glossary: category folders (_category.yaml) and term files (<id>.yaml)
-templates/term.yaml          blank term template, every field explained
-templates/term.example.yaml  a filled example (FIAP), not part of the glossary
-templates/_category.yaml     blank category template
-schema/term.schema.json      JSON Schema of a term (the contract for APIs)
-schema/category.schema.json  JSON Schema of a category
-glossary_tools/              validate, build, pdf, word and new commands
-tests/                       pytest suite of the tools
-docs/WRITING_GUIDE.md        how to write and review terms
-docs/TERM_BACKLOG.md         candidate terms not written yet (from first Glossary.xlsx)
+spent-fuel-dissolution-glossary/
+│
+├── docs/                                 Project documentation and guidelines
+│   ├── README.md                         Project overview and repository documentation
+│   ├── TERM_BACKLOG.md                   Candidate terms from the original Glossary.xlsx
+│   └── WRITING_GUIDE.md                  Guidance for writing and reviewing glossary terms
+│
+├── glossary/                             Main glossary, organized into scientific categories
+│   ├── deep-geological-repository/
+│   ├── experimental-techniques/
+│   ├── fuel-microstructure-and-phases/
+│   ├── irradiated-fuel/
+│   ├── nuclear-fuel/
+│   ├── quantities-and-units/
+│   └── sf-dissolution/
+│       ├── _category.yaml                Category name, description and metadata
+│       ├── term-id-1.yaml                Individual glossary term
+│       ├── term-id-2.yaml                Individual glossary term
+│       └── term-id-3.yaml                Individual glossary term
+│
+├── glossary_tools/                       Python tools for managing and processing the glossary
+│   ├── __init__.py                       Package initialization
+│   ├── __main__.py                       Command-line interface
+│   ├── core.py                           Core functions for loading, validating and building the glossary
+│   ├── glossary_table.py                 Glossary table generation
+│   ├── pdf.py                            PDF export functionality
+│   └── word.py                           Word document export functionality
+│
+├── schema/                               JSON Schemas defining the structure of glossary data
+│   ├── category.schema.json              Validation rules for category descriptions
+│   └── term.schema.json                  Validation rules for individual glossary terms
+│
+├── templates/                            Templates for creating new glossary entries
+│   ├── _category.yaml                    Blank category template
+│   ├── term.example.yaml                 Completed example (FIAP)
+│   └── term.yaml                         Blank term template with field explanations
+│
+├── tests/                                Automated tests for the glossary tools
+│   └── test_glossary.py                  Tests for glossary functionality
+│
+├── .flake8                               Python code style configuration
+├── .gitignore                            Files and directories excluded from Git
+├── .gitlab-ci.yml                        GitLab continuous integration configuration
+└── requirements.txt                      Required Python packages and dependencies
 ```
 
-Categories (one folder each under `glossary/`; `order` in `_category.yaml` sets the listing order):
-`experimental-techniques`, `nuclear-fuel`, `irradiated-fuel`, `sf-dissolution`,
-`fuel-microstructure-and-phases`, `quantities-and-units`, `deep-geological-repository`.
-Each `_category.yaml` has `id` (the folder name), `name`, `description`, `order`, `translations` and `source`
-(the references behind the description).
+Each category folder contains a `_category.yaml` file describing the category and individual YAML files representing its glossary terms. Each term file is named after its unique identifier (`id/`) and follows the structure defined in `templates/term.yaml`.
 
-## What a term contains
+The repository therefore separates glossary content, templates, validation rules, development tools, tests, and documentation. This separation makes the glossary easier to maintain and extend while keeping its scientific content independent of the tools used to process and publish it.
 
-The sections follow `templates/term.yaml`:
+#### What a term contains
 
-| Section                                | Fields                                                                                                                                                                                                           | Used for                                                    |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| 1. Basic information                   | `id`, `term`, `abbreviation`, `symbol`, `category`, `tags`, `status`, `replaced_by`                                                                                                              | stable API key, display, search, review workflow            |
-| 2. Scientific content                  | `definition`, `description`, `notes`, `pitfalls`                                                                                                                                                         | tooltips (definition), help pages (description)             |
-| 3. Related terms                       | `related_terms`: list of `{id, relation}` (related-to, broader, narrower, part-of, has-part, depends-on, input-of, result-of, measured-by, influences, applied-to, precedes, follows, see-also, opposite-of) | navigation, thesaurus export (SKOS)                         |
-| 4. Formula and units                   | `formula`, `formula_variables`, `units` (`si`, `db`, `other`), `typical_range`                                                                                                                     | data entry validation, unit conversion, plausibility checks |
-| 5. References and contributors         | `references` (type, citation, DOI, URL, pages), `standards`, `examples`, `authors`, `reviewers`, `created`, `updated`, `history`                                                                 | traceability and review                                     |
-| 6. Other names (optional)              | `synonyms` (typed: exact, abbreviation, spelling-variant, deprecated…), `translations`                                                                                                                      | search and matching of free text to a term                  |
-| 7. Link to the SNF database (optional) | `db_mapping` (table, field, Excel header), `allowed_values`                                                                                                                                                  | link from each DB column to its definition and back         |
+Each glossary entry follows the standardized structure defined in `templates/term.yaml`. The template is divided into six sections:
 
-Required: `id`, `term`, `category`, `definition`. An empty `authors` list is reported as a warning. An
-`approved` term also needs a reviewer and at least one reference or standard.
+| Section                                  | Fields                                                                                                                 | Purpose                                                                                            |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| **1. Basic information**           | `id`, `term`, `abbreviation`, `symbol`, `category`, `tags`, `status`                               | Identification, classification, search and review workflow                                         |
+| **2. Scientific content**          | `definition`, `description`, `notes`, `pitfalls`                                                            | Scientific definition, extended explanation and practical information                              |
+| **3. Related terms**               | `related_terms` (`id`, `relation`, optional `note`)                                                           | Establishing relationships between concepts and supporting navigation and thesaurus exports (SKOS) |
+| **4. Formula and units**           | `formula`, `formula_variables`, `units` (`si`, `db`, `other`)                                          | Documenting mathematical expressions, their variables and associated units                         |
+| **5. References and contributors** | `references` (`type`, `citation`, `url`, `pages`), `authors`, `reviewers`,`created`, `updated` | Scientific traceability, attribution and review history                                            |
+| **6. Other names (optional)**      | `synonyms`, `translations`                                                                                        | Recording alternative names and translations to support terminology search and matching            |
 
-## Commands
+Optional fields can be left empty or omitted when they are not applicable. Each term should have a unique identifier `id` matching its YAML filename. An empty `authors` list is reported as a warning. 
+
+##### Commands
 
 ```
 py -3 -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
-
-.venv\Scripts\python -m glossary_tools new sf-dissolution leachant      # new term from the template
+# ALL THIS COMMANDS NEED TO BE CHECKED FIRST 
+                                                                            #comand thar runs the table 
+.venv\Scripts\python -m glossary_tools new sf-dissolution leachant          # new term from the template
 .venv\Scripts\python -m glossary_tools validate                             # check everything
 .venv\Scripts\python -m glossary_tools build                                # compile to dist/
 .venv\Scripts\python -m glossary_tools pdf                                  # dist/glossary.pdf (--approved-only)

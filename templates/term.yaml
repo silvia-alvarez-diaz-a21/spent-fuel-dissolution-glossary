@@ -1,8 +1,8 @@
 # TERM TEMPLATE
 # Copy into the appropriate glossary category folder and rename it to <id>.yaml (e.g.
 # glossary/sf-dissolution/fiap.yaml), or create it with: python -m glossary_tools new <category> <id>
-# Required fields: id, term, category, definition. Leave optional fields empty or remove them if not
-# applicable. Use clear, concise and scientifically accurate English.
+# Required fields: id, term, category, definition. Leave optional fields empty or remove them if not applicable. 
+# Use clear, concise and scientifically accurate English.
 # Complete example: templates/term.example.yaml
 
 # 1. Basic Information
@@ -50,5 +50,5 @@ updated: ""           # YYYY-MM-DD, change it on every edit
 
 # 6. Other names (optional)
 synonyms: []          # if applicable inlude inside the brackets. 
-translations: {}      # if applicable include inside the brackets. 
+translations: []      # if applicable include inside the brackets. 
 
