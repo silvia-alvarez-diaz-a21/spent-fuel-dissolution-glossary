@@ -3,7 +3,7 @@ id: grain-boundary-inventory
 term: Grain boundary inventory
 abbreviation: ""
 symbol: ""
-category: irradiated-fuel
+category: fuel-microstructure-and-phases
 tags: [grain-boundaries, radionuclides, spent-fuel, fission-products, instant-release-fraction]
 status: draft
 
@@ -23,16 +23,16 @@ notes: []
 pitfalls: []
 
 # 3. Related Terms
- related_terms:
-    - {id: pellet, relation: part-of}
-    - {id: bulk-of-the-grain, relation: has-part}
-    - {id: doping, relation: depends-on}
-    - {id: fission-gas-release, relation: influences}
-    - {id: sintering, relation: result-of}
-    - {id: electron-backscatter-diffraction, relation: measured-by}
-    - {id: adopt-fuel, relation: related-to}
-    - {id: grain-boundary, relation: related-to}
-    - {id: high-burnup-structure, relation: related-to}
+related_terms:
+  - {id: pellet, relation: part-of}
+  - {id: bulk-of-the-grain, relation: has-part}
+  - {id: doping, relation: depends-on}
+  - {id: fission-gas-release, relation: influences}
+  - {id: sintering, relation: result-of}
+  - {id: electron-backscatter-diffraction, relation: measured-by}
+  - {id: adopt-fuel, relation: related-to}
+  - {id: grain-boundary, relation: related-to}
+  - {id: high-burnup-structure, relation: related-to}
 
 # 4. Formula and Units
 formula: ""

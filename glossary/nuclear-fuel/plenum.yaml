@@ -25,11 +25,11 @@ notes:
 pitfalls: []
 
 # 3. Related Terms
- related_terms:
-    - {id: rod, relation: part-of}
-    - {id: cladding, relation: related-to}
-    - {id: fission-gas-release, relation: related-to}
-    - {id: volatile-products, relation: related-to}
+related_terms:
+  - {id: rod, relation: part-of}
+  - {id: cladding, relation: related-to}
+  - {id: fission-gas-release, relation: related-to}
+  - {id: volatile-products, relation: related-to}
 # 4. Formula and Units
 formula: ""
 formula_variables: []

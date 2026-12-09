@@ -25,7 +25,6 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
- related_terms:
     - {id: bentonite, relation: broader}
     - {id: engineered-barrier-system, relation: part-of}
     - {id: pore-water, relation: related-to}

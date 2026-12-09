@@ -26,7 +26,6 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  -related_terms:
     - {id: performance-assessment, relation: has-part}
     - {id: post-closure-safety-assessment, relation: has-part}
     - {id: multiple-barrier-system, relation: depends-on}

@@ -1,7 +1,7 @@
 
 # 1. Basic Information
-id: performance-assessment
-term: Performance assessment
+id: performance-assesment
+term: Performance assesment
 abbreviation: PA
 symbol: ""
 category: deep-geological-repository
@@ -26,14 +26,14 @@ notes: []
 pitfalls: []
 
 # 3. Related Terms
- related_terms:
-    - {id: safety-case, relation: part-of}
-    - {id: post-closure-safety-assessment, relation: related-to}
-    - {id: engineered-barrier-system, relation: depends-on}
-    - {id: dissolution, relation: depends-on}
-    - {id: instant-release-fraction, relation: depends-on}
-    - {id: fiap, relation: depends-on}
-    - {id: solubility, relation: depends-on}
+related_terms:
+  - {id: safety-case, relation: part-of}
+  - {id: post-closure-safety-assessment, relation: related-to}
+  - {id: engineered-barrier-system, relation: depends-on}
+  - {id: dissolution, relation: depends-on}
+  - {id: instant-release-fraction, relation: depends-on}
+  - {id: fiap, relation: depends-on}
+  - {id: solubility, relation: depends-on}
 
 # 4. Formula and Units
 formula: ""
