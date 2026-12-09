@@ -7,7 +7,7 @@ status: draft
 tags: [nuclear-fuel, fuel-rod, power-density, burnup]
 
 # 2. Scientific Content
-definition: "Linear Heat Generation Rate (LHGR) is the thermal power generated per unit length of a nuclear fuel rod, typically expressed in watts per metre (W/m)."
+definition: Linear Heat Generation Rate (LHGR) is the thermal power generated per unit length of a nuclear fuel rod, typically expressed in watts per metre (W/m).
 
 description: |
   LHGR quantifies the rate at which thermal energy is generated along

@@ -7,7 +7,7 @@ status: draft
 tags: [UO2, nuclear-fuel, fuel-pellet]
 
 # 2. Scientific Content
-definition: "Sintering is the thermal process by which compacted UO2 powder particles bond and coalesce at high temperatures, resulting in pellet shrinkage, reduced porosity and increased density."
+definition: Sintering is the thermal process by which compacted UO2 powder particles bond and coalesce at high temperatures, resulting in pellet shrinkage, reduced porosity and increased density.
 
 description: |
   In nuclear fuel fabrication, UO2 powder is first compacted into a
