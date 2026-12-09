@@ -43,7 +43,6 @@ appear in the SNF database (`snf-db-app`) in addition to any other term that mig
 | `approved`   | reviewed: needs at least one reviewer in `reviewers` and one reference or standard |
 | `deprecated` | no longer used: give the term that replaces it in `replaced_by`                    |
 
-
 ## 4. View and share the glossary
 
 To generate the glossary in **PDF** format, run the following command in the VS Code PowerShell terminal:
@@ -64,11 +63,9 @@ This script extracts the glossary terms and generates the glossary table in Exce
 
 ## 5. Commit the changes
 
-Before each commit, `validate` without errors and `pytest` passing:
+Before each commit, `validate` (needs to be resolved) without errors and `pytest` passing:
 
 ```
-.venv\Scripts\python -m glossary_tools validate
-.venv\Scripts\python -m pytest
-git add glossary
-git commit -m "glossary: add fiap"
+git add . 
+git commit -m "glossary: add fiap" "for example"
 ```
