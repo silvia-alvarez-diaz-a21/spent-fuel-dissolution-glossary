@@ -102,14 +102,14 @@ The repository therefore separates glossary content, templates, validation rules
 
 Each glossary entry follows the standardized structure defined in `templates/term.yaml`. The template is divided into six sections:
 
-| Section | Main fields | Purpose |
-| --- | --- | --- |
-| **1. Basic information** | `id`, `term`, `abbreviation`, `symbol`, `category`, `tags`, `status` | Identify and classify the term; support search and review. |
-| **2. Scientific content** | `definition`, `description`, `notes`, `pitfalls` | State the meaning and provide context, practical notes, and cautions. |
-| **3. Related terms** | `related_terms` (`id`, `relation`, optional `note`) | Link concepts and support navigation between terms. |
-| **4. Formula and units** | `formula`; `formula_variables` (`symbol`, `meaning`, optional `unit`); `units` (`si`, `db`, `other`) | Record equations, define their variables, and specify units. |
-| **5. References and contributors** | `references` (`type`, `citation`, optional `url`, `pages`); `authors`, `reviewers`, `created`, `updated` | Provide sources, attribution, and review dates. |
-| **6. Other names** | `synonyms` (`label`, `type`, optional `lang`, `note`); `translations` | Record alternative labels and translations for search and use across languages. |
+| Section                                  | Main fields                                                                                                                | Purpose                                                                         |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| **1. Basic information**           | `id`, `term`, `abbreviation`, `symbol`, `category`, `tags`, `status`                                         | Identify and classify the term; support search and review.                      |
+| **2. Scientific content**          | `definition`, `description`, `notes`, `pitfalls`                                                                   | State the meaning and provide context, practical notes, and cautions.           |
+| **3. Related terms**               | `related_terms` (`id`, `relation`, optional `note`)                                                                | Link concepts and support navigation between terms.                             |
+| **4. Formula and units**           | `formula`; `formula_variables` (`symbol`, `meaning`, optional `unit`); `units` (`si`, `db`, `other`)     | Record equations, define their variables, and specify units.                    |
+| **5. References and contributors** | `references` (`type`, `citation`, optional `url`, `pages`); `authors`, `reviewers`, `created`, `updated` | Provide sources, attribution, and review dates.                                 |
+| **6. Other names**                 | `synonyms` (`label`, `type`, optional `lang`, `note`); `translations`                                          | Record alternative labels and translations for search and use across languages. |
 
 The required fields are `id`, `term`, `category`, and `definition`. Other fields may be empty or omitted when they are not applicable. Each term's `id` should match its YAML filename.
 
@@ -147,7 +147,7 @@ The install command either installs missing packages or reports that they are al
    Total: <number> terms in <number> categories
    Opening in Excel...
    ```
-3. Generate a PDF glossary at `docs/glossary.pdf`. Any file warnings are printed below the summary.
+3. Generate a PDF glossary inside the repository at `docs/glossary.pdf`. Any file warnings are printed below the summary.
 
    ```powershell
    .\glossary_tools\.venv\Scripts\python.exe .\glossary_tools\pdf.py .\glossary --out .\docs\glossary.pdf
@@ -156,4 +156,14 @@ The install command either installs missing packages or reports that they are al
 
    ```text
    <number> terms, <number> categories -> docs\glossary.pdf
+   ```
+4. To save a separate copy on your Windows Desktop, use this command. Windows resolves each user's configured Desktop path, including OneDrive-redirected Desktops.
+
+   ```powershell
+   & .\glossary_tools\.venv\Scripts\python.exe .\glossary_tools\pdf.py .\glossary --out (Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::Desktop)) 'glossary.pdf')
+   ```
+   Example output:
+
+   ```text
+   <number> terms, <number> categories -> <your Desktop>\glossary.pdf
    ```

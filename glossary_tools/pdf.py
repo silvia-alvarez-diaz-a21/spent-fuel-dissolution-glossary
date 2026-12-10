@@ -29,7 +29,7 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import (KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table,
+from reportlab.platypus import (HRFlowable, KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table,
                                 TableStyle)
 from reportlab.platypus.tableofcontents import TableOfContents
 
@@ -40,6 +40,7 @@ except ImportError:  # running this file directly instead of through the package
 
 TITLE = "Spent Fuel Dissolution Glossary"
 SUBTITLE = "EURAD-2 SAREC (WP8) · Amphos 21"
+INITIAL_AUTHORS = "Stefanos Koutris and Silvia Alvarez Dias"
 ACCENT = colors.HexColor("#1F4E79")
 MUTED = colors.HexColor("#555555")
 
@@ -108,11 +109,17 @@ S = {
                             textColor=ACCENT, alignment=TA_CENTER),
     "subtitle": ParagraphStyle("subtitle", _base["Normal"], fontName=FONT, fontSize=13, textColor=MUTED,
                                alignment=TA_CENTER),
+    "credits": ParagraphStyle("credits", _base["Normal"], fontName=FONT, fontSize=9.5, textColor=MUTED,
+                              alignment=TA_CENTER),
     "h1": ParagraphStyle("h1", _base["Heading1"], fontName=FONT_BOLD, textColor=ACCENT, spaceBefore=6, spaceAfter=8),
     "h2": ParagraphStyle("h2", _base["Heading2"], fontName=FONT_BOLD, textColor=ACCENT, spaceBefore=10, spaceAfter=4),
-    "term": ParagraphStyle("term", _base["Heading3"], fontName=FONT_BOLD, fontSize=13, spaceBefore=10, spaceAfter=2),
+    "term": ParagraphStyle(
+        "term", _base["Heading3"], fontName=FONT_BOLD, fontSize=13,
+        spaceBefore=10, spaceAfter=2, leftIndent=12, bulletIndent=0,
+    ),
     "body": ParagraphStyle("body", _base["BodyText"], fontName=FONT, fontSize=9.5, leading=13),
     "small": ParagraphStyle("small", _base["BodyText"], fontName=FONT, fontSize=8.5, leading=11, textColor=MUTED),
+    "detail": ParagraphStyle("detail", _base["BodyText"], fontName=FONT, fontSize=9.5, leading=13, textColor=MUTED),
     "label": ParagraphStyle("label", _base["BodyText"], fontName=FONT_BOLD, fontSize=8.5, leading=11),
     "toc1": ParagraphStyle("toc1", _base["Normal"], fontName=FONT_BOLD, fontSize=11, leading=16),
     "toc2": ParagraphStyle("toc2", _base["Normal"], fontName=FONT, fontSize=10, leading=14, leftIndent=14),
@@ -124,12 +131,15 @@ S = {
 # Building blocks
 # ----------------------------------------------------------------------------
 def _md(text: str) -> str:
-    """The little Markdown used in descriptions: **bold**, `code`, line breaks and '- ' bullets."""
+    """Format bold/code and line breaks in descriptions without rendering list bullets."""
     out = []
     for line in escape(text or "").strip().splitlines():
+        line = line.strip()
+        if line.startswith("- "):
+            line = line[2:]
         line = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", line)
         line = re.sub(r"`(.+?)`", rf"<font face='{MONO}'>\1</font>", line)
-        out.append("&bull; " + line.strip()[2:] if line.strip().startswith("- ") else line)
+        out.append(line)
     return "<br/>".join(out)
 
 
@@ -167,7 +177,22 @@ def _rows(term: dict, names: dict[str, str]) -> list[list]:
 
     def add(label, value):
         if value:
-            rows.append([_p(label, "label"), _p(value, "small")])
+            rows.append([_p(label, "label"), _p(value, "detail")])
+
+    # Related terms lead the details section, immediately after the definition.
+    def ref(tid):
+        tid = str(tid or "")
+        return _t(names.get(tid, tid)) + ("" if tid in names else " <i>(not written yet)</i>")
+
+    related = {}
+    for item in _as_list(term.get("related_terms")):
+        r = _d(item, "id")
+        relation = str(r.get("relation") or "")
+        related.setdefault(relation, []).append(ref(r.get("id")))
+    add("Related terms", ", ".join(
+        f"{_t(relation) + ': ' if relation else ''}{{{', '.join(term_names)}}}"
+        for relation, term_names in related.items()
+    ))
 
     # Synonyms
     syn = []
@@ -218,17 +243,6 @@ def _rows(term: dict, names: dict[str, str]) -> list[list]:
                          + (f" [{_t(v['unit'])}]" if v.get("unit") else ""))
     add("Variables", "<br/>".join(variables))
 
-    # Related terms
-    def ref(tid):
-        tid = str(tid or "")
-        return _t(names.get(tid, tid)) + ("" if tid in names else " <i>(not written yet)</i>")
-
-    related = []
-    for item in _as_list(term.get("related_terms")):
-        r = _d(item, "id")
-        related.append((f"<i>{_t(r['relation'])}</i>: " if r.get("relation") else "") + ref(r.get("id")))
-    add("Related terms", "<br/>".join(related))
-
     # Database mapping
     db = []
     for item in _as_list(term.get("db_mapping")):
@@ -242,10 +256,10 @@ def _rows(term: dict, names: dict[str, str]) -> list[list]:
     add("Database", "<br/>".join(db))
 
     # Free-text lists
-    add("Notes", "<br/>".join("&bull; " + _t(n) for n in _as_list(term.get("notes")) if n))
-    add("Pitfalls", "<br/>".join("&bull; " + _t(n) for n in _as_list(term.get("pitfalls")) if n))
+    add("Notes", "<br/>".join(_t(n) for n in _as_list(term.get("notes")) if n))
+    add("Pitfalls", "<br/>".join(_t(n) for n in _as_list(term.get("pitfalls")) if n))
     add("Examples", "<br/>".join(
-        "&bull; " + _t(e.get("text") if isinstance(e, dict) else e) for e in _as_list(term.get("examples")) if e))
+        _t(e.get("text") if isinstance(e, dict) else e) for e in _as_list(term.get("examples")) if e))
 
     # References
     refs = []
@@ -258,33 +272,39 @@ def _rows(term: dict, names: dict[str, str]) -> list[list]:
     add("References", "<br/>".join(x for x in refs if x.strip()))
     add("Standards", "; ".join(_t(x) for x in _as_list(term.get("standards"))))
 
-    authors = ", ".join(str(a) for a in _as_list(term.get("authors")))
-    reviewers = ", ".join(str(a) for a in _as_list(term.get("reviewers")))
-    add("Record", escape(f"status {term.get('status') or 'draft'} · updated {term.get('updated') or '-'} · "
-                         f"authors: {authors}" + (f" · reviewers: {reviewers}" if reviewers else "")))
     return rows
 
 
 def _term_flowables(term: dict, names: dict[str, str]) -> list:
-    head = escape(term["term"]) + (f"  <font color='#555555'>({escape(term['abbreviation'])})</font>"
-                                   if term.get("abbreviation") else "")
+    label = escape(term["term"]) + (f"  <font color='#555555'>({escape(term['abbreviation'])})</font>"
+                                    if term.get("abbreviation") else "")
+    head = f"<u>{label}</u>"
     if term.get("status") == "deprecated":
         head += "  <font color='#B00020'>[deprecated"
         head += f", see {escape(names.get(term.get('replaced_by'), term.get('replaced_by') or ''))}]</font>"
-    out = [_p(f"<a name='{escape(str(term.get('id', '')))}'/>{head}", "term"),
-           _p(f"<i>{escape(str(term.get('definition') or ''))}</i>"), Spacer(1, 4)]
+    heading = Paragraph(f"<a name='{escape(str(term.get('id', '')))}'/>{head}", S["term"], bulletText="•")
+    out = [heading]
     if term.get("description"):
-        out += [_p(_md(term["description"])), Spacer(1, 4)]
+        out += [
+            _p(f"<b>Description:</b> {_md(term['description'])}"),
+            HRFlowable(width="100%", thickness=0.5, color=colors.HexColor("#B8B8B8")),
+            Spacer(1, 4),
+        ]
+    out += [_p(f"<b>Definition:</b> <i>{escape(str(term.get('definition') or ''))}</i>"), Spacer(1, 4)]
     rows = _rows(term, names)
     if rows:
         table = Table(rows, colWidths=[3.2 * cm, 13.3 * cm])
-        table.setStyle(TableStyle([
+        table_style = [
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("LINEBELOW", (0, 0), (-1, -2), 0.25, colors.HexColor("#DDDDDD")),
             ("BOTTOMPADDING", (0, 0), (-1, -1), 3), ("TOPPADDING", (0, 0), (-1, -1), 3),
-        ]))
+        ]
+        if rows[0][0].getPlainText() == "Related terms":
+            table_style.append(("LINEABOVE", (0, 0), (-1, 0), 0.5, colors.HexColor("#B8B8B8")))
+        table.setStyle(TableStyle(table_style))
         out.append(table)
-    return [KeepTogether(out[:3]), *out[3:], Spacer(1, 8)]
+    intro_count = 5 if term.get("description") else 3
+    return [KeepTogether(out[:intro_count]), *out[intro_count:], Spacer(1, 8)]
 
 
 class _Doc(SimpleDocTemplate):
@@ -311,7 +331,9 @@ def build_pdf(g: Glossary, out: Path, include_drafts: bool = True) -> Path:
     """Write the glossary to out (PDF). Categories by `order`, terms alphabetically inside each one."""
     terms = {tid: t for tid, t in g.terms.items() if include_drafts or t.get("status") == "approved"}
     names = {tid: t["term"] for tid, t in terms.items()}
-    story = [Spacer(1, 7 * cm), _p(TITLE, "title"), Spacer(1, 10), _p(SUBTITLE, "subtitle"), Spacer(1, 6),
+    story = [Spacer(1, 7 * cm), _p(TITLE, "title"), Spacer(1, 5),
+             _p(f"Initial authors: {escape(INITIAL_AUTHORS)}", "credits"), Spacer(1, 10),
+             _p(SUBTITLE, "subtitle"), Spacer(1, 6),
              _p(f"{len(terms)} terms · {len(g.categories)} categories · {date.today().isoformat()}", "subtitle"),
              PageBreak(), Paragraph("Contents", ParagraphStyle("contents", S["h1"]))]   # not listed in itself
     toc = TableOfContents()
@@ -343,7 +365,7 @@ def build_pdf(g: Glossary, out: Path, include_drafts: bool = True) -> Path:
 
     out.parent.mkdir(parents=True, exist_ok=True)
     doc = _Doc(str(out), pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=2 * cm,
-               bottomMargin=2 * cm, title=TITLE, author="Amphos 21", subject=SUBTITLE)
+               bottomMargin=2 * cm, title=TITLE, author=INITIAL_AUTHORS, subject=SUBTITLE)
     doc.multiBuild(story, onFirstPage=lambda c, d: None, onLaterPages=_footer)
     return out
 
