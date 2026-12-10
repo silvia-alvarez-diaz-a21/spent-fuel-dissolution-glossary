@@ -390,7 +390,8 @@ def _lenient_fields(text: str) -> dict:
     def flush():
         if key is not None:
             body = _join_block(parts, literal)
-            fields[key] = (first + ("\n" if literal and first and body else " " if first and body else "") + body).strip()
+            separator = "\n" if literal and first and body else " " if first and body else ""
+            fields[key] = (first + separator + body).strip()
 
     for line in lines:
         if line.startswith("#"):
