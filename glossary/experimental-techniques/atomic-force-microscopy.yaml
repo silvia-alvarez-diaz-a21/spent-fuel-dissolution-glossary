@@ -13,6 +13,9 @@ definition: >-
   High-resolution surface characterisation technique that uses a nanoscale tip to scan the surface
   of a material and produce a three-dimensional map of its topography.
 
+description: >-
+  Atomic force microscopy (AFM) is a powerful technique for investigating the surface properties of materials at the nanoscale. It operates by measuring the forces between a sharp tip and the sample surface, allowing for the creation of detailed topographical images. 
+
 notes: []
 pitfalls: []
 
