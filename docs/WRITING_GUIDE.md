@@ -17,22 +17,51 @@ appear in the SNF database (`snf-db-app`) in addition to any other term that mig
 
 ## 2. Content rules
 
-- **Language:** terms, definitions and descriptions are written in English. Labels in other languages go in
-  `translations` (e.g. `es:`, `fr:`).
+- **References:** Support definitions and factual claims with sources. Set each reference's `type` to the
+  closest match below, and provide a full citation (authors, year, title, journal or publisher, volume,
+  pages) plus a URL and relevant pages, sections, or tables when available.
+
+  | Reference type      | Use for                                                             |
+  | ------------------- | ------------------------------------------------------------------- |
+  | `article`         | Journal articles and other research papers.                         |
+  | `report`          | Technical reports, project deliverables, and institutional reports. |
+  | `book`            | Books and textbooks.                                                |
+  | `standard`        | Formal standards and technical specifications.                      |
+  | `thesis`          | Academic theses and dissertations.                                  |
+  | `website`         | Authoritative webpages that do not fit another type.                |
+  | `database`        | Scientific or technical databases.                                  |
+  | `glossary`        | Other glossaries and terminology sources.                           |
+  | `training-course` | Course notes and training materials.                                |
+  | `other`           | A source type not covered above.                                    |
+- **Synonyms:** only other names of the same concept. Similar but different concepts go in `related_terms`.
+- **Related terms:** each item is `{id, relation}`, and `id` must identify another term, not a category.
+  Choose the most specific applicable relation:
+
+  | Relation                     | Use when                                                                                                                     |
+  | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+  | `related-to`               | The concepts are connected, but no more specific relation fits.                                                              |
+  | `see-also`                 | A useful cross-reference for readers, without a direct semantic relationship.                                                |
+  | `broader` / `narrower`   | One concept is more general (`broader`) or more specific (`narrower`) than the other.                                    |
+  | `part-of` / `has-part`   | One concept is a component of (`part-of`) or contains (`has-part`) another; for example, a pellet is part of a fuel rod. |
+  | `depends-on`               | A concept or process requires another concept or condition.                                                                  |
+  | `influences`               | One concept or process affects another.                                                                                      |
+  | `input-of` / `result-of` | A concept is used as an input to, or produced as a result of, a process.                                                     |
+  | `measured-by`              | A quantity or phenomenon is measured using a method or instrument.                                                           |
+  | `applied-to`               | A method or process is used on a material, object, or system.                                                                |
+  | `precedes` / `follows`   | Concepts or processes occur in a defined sequence.                                                                           |
+  | `opposite-of`              | The concepts describe opposing states or processes.                                                                          |
+
+  Use the relation names exactly as listed in the term schema. For reciprocal pairs (`broader`/`narrower`
+  and `part-of`/`has-part`), add the corresponding relation to the other term when appropriate.
 - **Definition:** one or two self-contained sentences, with no citations inside. Everything else goes in
   `description`.
 - **Do not guess:** if a value is unknown (typical range, unit, DOI…), leave the field empty. Empty is better
   than doubtful.
-- **Every statement has a source** in `references`: full citation (authors, year, title, journal or
-  publisher, volume, pages), or URL when available, and the pages or table used if available.
-- **Synonyms:** only other names of the same concept. Similar but different concepts go in `related_terms`.
-- **Related terms:** each item is `{id, relation}`, and `id` is the id of another term (not a category).
-  Use only the relations listed in the template. `broader` is the more general concept and `narrower` the
-  more specific one; `part-of` / `has-part` is for physical components (pellet part-of fuel-rod). List both
-  sides: if `fiap` has `{id: release-fraction, relation: broader}`, `release-fraction` should have
-  `{id: fiap, relation: narrower}`.
 - **Units:** in `units`, the SI unit (`si`), the unit as stored in the database (`db`) and, in `other`, the
   ones found in papers (optionally with their conversion: `{unit: "1 (fraction)", to_db_unit: "x * 100"}`).
+- **Synonyms:** only other names of the same concept. Similar but different concepts go in `related_terms`.
+- **Language:** terms, definitions and descriptions are written in English. Labels in other languages go in
+  `translations` (e.g. `es:`, `fr:`).
 
 ## 3. Status and review
 
@@ -45,27 +74,33 @@ appear in the SNF database (`snf-db-app`) in addition to any other term that mig
 
 ## 4. View and share the glossary
 
-To generate the glossary in **PDF** format, run the following command in the VS Code PowerShell terminal:
+Use the PDF export tool for a formatted document to read or share, or the Excel table tool to browse glossary terms grouped by category. See section 6 of `docs/README.md` for how to run these tools.
 
-```
-.\glossary_tools\.venv\Scripts\python.exe glossary_tools\pdf.py --out docs\glossary.pdf
-```
+## 5. Check and commit changes
 
-The PDF file will be saved in the `docs/` folder. It contains the latest version of the glossary available in the repository, formatted for easy reading and sharing.
+If the repository has a shared remote, first get the latest changes before editing:
 
-To open the glossary as an **Excel** spreadsheet on your local computer, run:
-
-```
-.\glossary_tools\.venv\Scripts\python.exe glossary_tools\glossary_table.py
+```powershell
+git pull --rebase
 ```
 
-This script extracts the glossary terms and generates the glossary table in Excel format.
+After adding or editing term files, run the structural checker from the repository root:
 
-## 5. Commit the changes
-
-Before each commit, `validate` (needs to be resolved) without errors and `pytest` passing:
-
+```powershell
+.\glossary_tools\.venv\Scripts\python.exe .\glossary_tools\check_terms.py
 ```
-git add . 
-git commit -m "glossary: add fiap" "for example"
+
+The checker reports YAML syntax or schema problems by file and field. Fix the reported issues, then run it again. Repeat until it reports that all term and category files are valid. This checks structure and formatting, not scientific accuracy; review the content and sources as well.
+
+When the check is clean, stage the files you changed and commit them:
+
+```powershell
+git add glossary/sf-dissolution/fiap.yaml
+git commit -m "glossary: add fiap"
+```
+
+Replace the example path and commit message with the files and term ID for your change. If you are using a remote repository, publish the commit with:
+
+```powershell
+git push
 ```

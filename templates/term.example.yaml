@@ -75,5 +75,10 @@ created: "2026-11-04"
 updated: "2026-11-12"
 
 # 6. Other names (optional)
-synonyms: [fractional release, fraction of inventory in aqueous phase]
-translations: [es: Fracción del inventario en la fase acuosa] 
+synonyms:
+  - label: fractional release
+    type: broader-usage
+  - label: fraction of inventory in aqueous phase
+    type: exact
+translations:
+  es: Fracción del inventario en la fase acuosa

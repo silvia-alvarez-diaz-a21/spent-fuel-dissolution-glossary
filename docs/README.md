@@ -1,5 +1,3 @@
-# 
-
 # Spent Fuel Dissolution Glossary
 
 ## 1. Project purpose
@@ -75,13 +73,11 @@ spent-fuel-dissolution-glossary/
 │       ├── term-id-2.yaml                Individual glossary term
 │       └── term-id-3.yaml                Individual glossary term
 │
-├── glossary_tools/                       Python tools for managing and processing the glossary
-│   ├── __init__.py                       Package initialization
-│   ├── __main__.py                       Command-line interface
-│   ├── core.py                           Core functions for loading, validating and building the glossary
-│   ├── glossary_table.py                 Glossary table generation
-│   ├── pdf.py                            PDF export functionality
-│   └── word.py                           Word document export functionality
+├── glossary_tools/                       Python tools for checking and exporting the glossary
+│   ├── .venv/                            Local Python environment (ignored by Git; create once)
+│   ├── check_terms.py                    Check term and category YAML syntax and structure
+│   ├── glossary_table.py                 Create an Excel table grouped by category
+│   └── pdf.py                            Export the glossary as a PDF
 │
 ├── schema/                               JSON Schemas defining the structure of glossary data
 │   ├── category.schema.json              Validation rules for category descriptions
@@ -92,9 +88,6 @@ spent-fuel-dissolution-glossary/
 │   ├── term.example.yaml                 Completed example (FIAP)
 │   └── term.yaml                         Blank term template with field explanations
 │
-├── tests/                                Automated tests for the glossary tools
-│   └── test_glossary.py                  Tests for glossary functionality
-│
 ├── .flake8                               Python code style configuration
 ├── .gitignore                            Files and directories excluded from Git
 ├── .gitlab-ci.yml                        GitLab continuous integration configuration
@@ -103,68 +96,64 @@ spent-fuel-dissolution-glossary/
 
 Each category folder contains a `_category.yaml` file describing the category and individual YAML files representing its glossary terms. Each term file is named after its unique identifier (`id/`) and follows the structure defined in `templates/term.yaml`.
 
-The repository therefore separates glossary content, templates, validation rules, development tools, tests, and documentation. This separation makes the glossary easier to maintain and extend while keeping its scientific content independent of the tools used to process and publish it.
+The repository therefore separates glossary content, templates, validation rules, Python tools, and documentation. This separation keeps the scientific content independent of the tools used to check and export it.
 
 ## 5. What a term contains
 
 Each glossary entry follows the standardized structure defined in `templates/term.yaml`. The template is divided into six sections:
 
+| Section | Main fields | Purpose |
+| --- | --- | --- |
+| **1. Basic information** | `id`, `term`, `abbreviation`, `symbol`, `category`, `tags`, `status` | Identify and classify the term; support search and review. |
+| **2. Scientific content** | `definition`, `description`, `notes`, `pitfalls` | State the meaning and provide context, practical notes, and cautions. |
+| **3. Related terms** | `related_terms` (`id`, `relation`, optional `note`) | Link concepts and support navigation between terms. |
+| **4. Formula and units** | `formula`; `formula_variables` (`symbol`, `meaning`, optional `unit`); `units` (`si`, `db`, `other`) | Record equations, define their variables, and specify units. |
+| **5. References and contributors** | `references` (`type`, `citation`, optional `url`, `pages`); `authors`, `reviewers`, `created`, `updated` | Provide sources, attribution, and review dates. |
+| **6. Other names** | `synonyms` (`label`, `type`, optional `lang`, `note`); `translations` | Record alternative labels and translations for search and use across languages. |
 
-| Section                            | Fields                                                                                  | Purpose                                                                                            |
-| ------------------------------------ | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| **1. Basic information**           | `id`,`term`,`abbreviation`,`symbol`,`category`,`tags`,`status`                          | Identification, classification, search and review workflow                                         |
-| **2. Scientific content**          | `definition`,`description`,`notes`,`pitfalls`                                           | Scientific definition, extended explanation and practical information                              |
-| **3. Related terms**               | `related_terms`(`id`,`relation`, optional`note`)                                        | Establishing relationships between concepts and supporting navigation and thesaurus exports (SKOS) |
-| **4. Formula and units**           | `formula`,`formula_variables`,`units`(`si`,`db`,`other`)                                | Documenting mathematical expressions, their variables and associated units                         |
-| **5. References and contributors** | `references`(`type`,`citation`,`url`,`pages`),`authors`,`reviewers`,`created`,`updated` | Scientific traceability, attribution and review history                                            |
-| **6. Other names (optional)**      | `synonyms`,`translations`                                                               | Recording alternative names and translations to support terminology search and matching            |
+The required fields are `id`, `term`, `category`, and `definition`. Other fields may be empty or omitted when they are not applicable. Each term's `id` should match its YAML filename.
 
-Optional fields can be left empty or omitted when they are not applicable. Each term should have a unique identifier `id` matching its YAML filename. An empty `authors` list is reported as a warning.
+## 6. Running the tools
 
-## 6. Commands (needs to be refined about validation and building comands)
+Run commands from the repository root in PowerShell. Create the virtual environment only once; if `glossary_tools\.venv` already exists, skip the first command. Install dependencies when setting up the environment, and repeat the install if `requirements.txt` changes.
 
-```
-py -3 -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
-# ALL THIS COMMANDS NEED TO BE CHECKED FIRST 
-                                                                            #comand thar runs the table 
-.venv\Scripts\python -m glossary_tools new sf-dissolution leachant          # new term from the template
-.venv\Scripts\python -m glossary_tools validate                             # check everything
-.venv\Scripts\python -m glossary_tools build                                # compile to dist/
-.\glossary_tools\.venv\Scripts\python.exe glossary_tools\pdf.py --out docs\glossary.pdf                # dist/glossary.pdf (--approved-only) in VS powershell  
-.\glossary_tools\.venv\Scripts\python.exe glossary_tools\glossary_table.py                             # glossary in excel format in VS powershell
-.venv\Scripts\python -m glossary_tools word                                 # dist/glossary.docx (--approved-only)
-.venv\Scripts\python -m pytest                                              # tests of the tools
+```powershell
+py -3 -m venv .\glossary_tools\.venv
+.\glossary_tools\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-`validate` checks each file against the JSON Schema, and also: **(JSON files need to be refined)**
+The install command either installs missing packages or reports that they are already satisfied. Run each tool from the repository root:
 
-* `id` equals the file name, `category` equals the folder;
-* ids are unique, and every folder has a `_category.yaml`;
-* related terms point to existing terms (a warning while those terms are not written yet), and
-  broader/narrower and part-of/has-part pairs are listed on both sides (warning);
-* references used in `typical_range` and `examples` exist in the term;
-* approved and deprecated terms follow their rules, and dates and ranges are coherent;
-* labels and synonyms shared by two terms are reported;
-* every `db_mapping` table and field exists in the SNF database. This reads
-  `../spent_nuclear_fuel_db/snf-db-app/backend/schema_v2.json` when it is next to this repository; another
-  path can be given with `--db-schema`, and an empty value skips the check.
+1. Check term and category YAML syntax and structure against their schemas. On success, the checker prints the number of files checked; errors include the file and field.
 
-## 7. Using it from an API
+   ```powershell
+   .\glossary_tools\.venv\Scripts\python.exe .\glossary_tools\check_terms.py
+   ```
+   Example success output:
 
-****Application Programming Interface . Needs to be refiend maybe inlcude more relevant information about SF DataBase and figure out a way to "send" it online.** * * 
+   ```text
+   Checked <number> term file(s) and <number> category file(s); YAML syntax and structure are valid.
+   ```
+2. Create and open an Excel table of glossary terms grouped by category. The workbook is opened in the system temporary folder, not in the repository.
 
-uild`writes`dist/` (not versioned), which can be served as static files or loaded by a web service:
+   ```powershell
+   .\glossary_tools\.venv\Scripts\python.exe .\glossary_tools\glossary_table.py .\glossary
+   ```
+   Example output:
 
+   ```text
+   Terms per category:
+     <category name>: <number> terms (with description)
+   Total: <number> terms in <number> categories
+   Opening in Excel...
+   ```
+3. Generate a PDF glossary at `docs/glossary.pdf`. Any file warnings are printed below the summary.
 
-| File                   | Content                                                  | Typical endpoint                                          |
-| ------------------------ | ---------------------------------------------------------- | ----------------------------------------------------------- |
-| `glossary.json`        | all terms + category tree                                | `GET /glossary`                                           |
-| `categories.json`      | category tree with the ids of its terms                  | `GET /categories`                                         |
-| `terms/<id>.json`      | one term                                                 | `GET /terms/{id}`                                         |
-| `index_labels.json`    | lower-case label, abbreviation or synonym → term ids    | `GET /lookup?label=fiap`                                  |
-| `index_db_fields.json` | `table.field`→ term ids                                 | `GET /db-fields/{table}.{field}`(help text in snf-db-app) |
-| `glossary.skos.jsonld` | the glossary as a SKOS thesaurus (W3C standard, JSON-LD) | linked data, import in vocabulary tools                   |
+   ```powershell
+   .\glossary_tools\.venv\Scripts\python.exe .\glossary_tools\pdf.py .\glossary --out .\docs\glossary.pdf
+   ```
+   Example output:
 
-The term `id` is the stable key: it never changes once a term is approved (deprecate it and use
-`replaced_by` instead). `schema/term.schema.json` can be used as the response model of the API.
+   ```text
+   <number> terms, <number> categories -> docs\glossary.pdf
+   ```
