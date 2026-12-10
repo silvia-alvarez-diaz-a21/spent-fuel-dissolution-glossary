@@ -1,7 +1,7 @@
 # Writing guide
 
 The glossary explains, term by term, the concepts of spent fuel leaching and dissolution experiments that
-appear in the SNF database (`snf-db-app`) in addition to any other term that might be ralted with the same topic. Each term is a YAML file and each folder is a category, inside glossary/
+appear in the SNF database (`snf-db-app`) in addition to any other term that might be ralted with the same topic. Each term is a YAML file and each folder is a category, inside glossary.
 
 ## 1. Create a term
 
