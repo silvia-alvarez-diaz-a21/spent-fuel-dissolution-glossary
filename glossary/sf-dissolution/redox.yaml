@@ -71,4 +71,10 @@ created: "2026-11-12"
 updated: "2026-11-12"
 
 # 6. Other names
-synonyms: [redox conditions, oxidation, reduction] 
+synonyms:
+  - label: redox conditions
+    type: exact
+  - label: oxidation
+    type: broader-usage
+  - label: reduction
+    type: broader-usage

@@ -45,13 +45,13 @@ related_terms:
 formula: "ΔG = ΔH - TΔS"
 formula_variables:
   - symbol: "ΔG"
-    description: "Change in Gibbs free energy"
+    meaning: "Change in Gibbs free energy"
   - symbol: "ΔH"
-    description: "Change in enthalpy"
+    meaning: "Change in enthalpy"
   - symbol: "T"
-    description: "Absolute temperature"
+    meaning: "Absolute temperature"
   - symbol: "ΔS"
-    description: "Change in entropy"
+    meaning: "Change in entropy"
 units:
   si: "J/mol"
   other: ["kJ/mol O2"]

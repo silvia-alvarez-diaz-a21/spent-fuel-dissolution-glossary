@@ -82,5 +82,9 @@ created: "2026-11-12"
 updated: "2026-11-12"
 
 # 6. Other names (optional)
-synonyms: ['linear power rating', 'linear power']
+synonyms:
+  - label: linear power rating
+    type: exact
+  - label: linear power
+    type: exact
  

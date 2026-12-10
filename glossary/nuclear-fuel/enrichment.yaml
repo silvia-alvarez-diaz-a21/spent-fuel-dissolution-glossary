@@ -3,8 +3,7 @@ id: enrichment
 term: Enrichment
 abbreviation: ""
 category: nuclear-fuel
-tags:
-  - [nuclear-fuel, nuclear-fuel-cycle, uranium, enrichment]
+tags: [nuclear-fuel, nuclear-fuel-cycle, uranium, enrichment]
 status: draft
 
 # 2. Scientific Content

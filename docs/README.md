@@ -4,7 +4,7 @@
 
 ## 1. Project purpose
 
-The **Spent Fuel Dissolution Glossary** is a controlled vocabulary developed to support the spent nuclear fuel leaching and dissolution database ([snf-db-app](https://claude.ai/spent_nuclear_fuel_db/snf-db-app)). Its purpose is to establish a consistent and structured definition of the scientific concepts, parameters, and terminology used to describe spent nuclear fuel dissolution experiments.
+The **Spent Fuel Dissolution Glossary** is a controlled vocabulary developed to support the spent nuclear fuel leaching and dissolution database (snf-db-app). Its purpose is to establish a consistent and structured definition of the scientific concepts, parameters, and terminology used to describe spent nuclear fuel dissolution experiments.
 
 The glossary provides standardized definitions of the terms used throughout the database, including their abbreviations, synonyms, units, relevant equations, typical values, and supporting references. It also documents how individual concepts relate to experimental measurements and how they are represented and stored within the database.
 
@@ -24,8 +24,8 @@ Created and maintained by **[Amphos 21](https://amphos21.com/)** as a partner of
 
 ## 2. Content
 
-How to write and review terms: [docs/WRITING_GUIDE.md](https://claude.ai/chat/docs/WRITING_GUIDE.md).
-Candidate terms not written yet, with working notes and sources: [docs/TERM_BACKLOG.md](https://claude.ai/chat/docs/TERM_BACKLOG.md).
+How to write and review terms: docs/WRITING_GUIDE.md.
+Candidate terms not written yet, with working notes and sources: docs/TERM_BACKLOG.md.
 
 Glossary organization and repository structure
 
@@ -131,8 +131,8 @@ py -3 -m venv .venv
 .venv\Scripts\python -m glossary_tools new sf-dissolution leachant          # new term from the template
 .venv\Scripts\python -m glossary_tools validate                             # check everything
 .venv\Scripts\python -m glossary_tools build                                # compile to dist/
-.\glossary_tools\.venv\Scripts\python.exe glossary_tools\pdf.py --out docs\glossary.pdf                                 # dist/glossary.pdf (--approved-only)
-.\glossary_tools\.venv\Scripts\python.exe glossary_tools\glossary_table.py                                              # glossary in excel format
+.\glossary_tools\.venv\Scripts\python.exe glossary_tools\pdf.py --out docs\glossary.pdf                # dist/glossary.pdf (--approved-only) in VS powershell  
+.\glossary_tools\.venv\Scripts\python.exe glossary_tools\glossary_table.py                             # glossary in excel format in VS powershell
 .venv\Scripts\python -m glossary_tools word                                 # dist/glossary.docx (--approved-only)
 .venv\Scripts\python -m pytest                                              # tests of the tools
 ```

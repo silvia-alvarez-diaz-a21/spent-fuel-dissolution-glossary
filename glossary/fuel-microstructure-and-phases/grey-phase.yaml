@@ -67,4 +67,6 @@ created: "2026-11-12"
 updated: "2026-11-12"
 
 # 6. Other names
-synonyms: [gray phase]
+synonyms:
+  - label: gray phase
+    type: spelling-variant
