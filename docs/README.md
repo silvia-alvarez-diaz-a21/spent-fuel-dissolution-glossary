@@ -65,7 +65,6 @@ spent-fuel-dissolution-glossary/
 │   ├── TERM_BACKLOG.md                    Candidate terms and working notes
 │   └── WRITING_GUIDE.md                   Guidance for writing and reviewing terms
 │
-├── dist/                                  Generated output (ignored by Git)
 ├── glossary/                              Term and category YAML files
 │   ├── deep-geological-repository/
 │   ├── experimental-techniques/
@@ -78,7 +77,6 @@ spent-fuel-dissolution-glossary/
 │       └── term-id.yaml                   Individual glossary terms
 │
 ├── glossary_tools/                        Python tools for checking and exporting the glossary
-│   ├── .venv/                             Local Python environment (ignored by Git)
 │   ├── check_terms.py                     Check term and category YAML files
 │   ├── glossary_table.py                  Create an Excel table grouped by category
 │   └── pdf.py                             Export the glossary as a PDF
@@ -92,25 +90,16 @@ spent-fuel-dissolution-glossary/
 │   ├── term.example.yaml
 │   └── term.yaml
 │
-├── website/                               Source files for the static glossary website
-│   ├── app.js
-│   ├── build_site.py
-│   ├── index.template.html
-│   └── site.css
-│
-├── .flake8                                Python code style configuration
-├── .gitignore                             Files and directories excluded from Git
-├── .gitlab-ci.yml                         GitLab continuous integration configuration
-├── requirements.txt                       Required Python packages and dependencies
-├── .vscode/                               VS Code settings and extension recommendations
-│   ├── extensions.json
-│   └── settings.json
-└── .github/                               GitHub issue templates
-    └── ISSUE_TEMPLATE/
-        ├── general-suggestion.yml
-        ├── scientific-concern.yml
-        └── term-feedback.yml
+└── website/                               Source files for the static glossary website
+    ├── app.js
+    ├── build_site.py
+    ├── index.template.html
+    └── site.css
 ```
+
+This diagram lists the project folders and files shown in the VS Code Explorer. Configuration items hidden by the workspace include `.flake8`, `.gitignore`, `.gitlab-ci.yml`, `requirements.txt`, `.vscode/`, and `.github/`. The local `.git/` repository data, `glossary_tools/.venv/` virtual environment, and Git-ignored `dist/` output are also omitted.
+
+To find a hidden item, press **Ctrl+P** and enter its path (for example, `.vscode/settings.json` or `glossary_tools/.venv/Scripts/python.exe`), or run `Get-ChildItem -Force` in PowerShell. To show workspace-hidden items in the Explorer, change `files.exclude` in `.vscode/settings.json`; Git-ignored folders can be shown by setting `explorer.excludeGitIgnore` to `false`.
 
 Each category folder contains a `_category.yaml` file describing the category and individual YAML files representing its glossary terms. Each term file is named after its unique identifier (`id/`) and follows the structure defined in `templates/term.yaml`.
 
@@ -133,58 +122,48 @@ The required fields are `id`, `term`, `category`, and `definition`. Other fields
 
 ## 6. Running the tools
 
-Run commands from the repository root in PowerShell. Create the virtual environment only once; if `glossary_tools\.venv` already exists, skip the first command. Install dependencies when setting up the environment, and repeat the install if `requirements.txt` changes.
+Run commands from the repository root in PowerShell. The commands below are separated by task; copy the command from the matching block.
+
+### 6.1 One-time setup
+
+Create the virtual environment only once; if `glossary_tools\.venv` already exists, skip the first command. Repeat the dependency install if `requirements.txt` changes.
 
 ```powershell
 py -3 -m venv .\glossary_tools\.venv
 .\glossary_tools\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-The install command either installs missing packages or reports that they are already satisfied. Run each tool from the repository root:
+The install command either installs missing packages or reports that they are already satisfied.
 
-1. Check term and category YAML syntax and structure against their schemas. On success, the checker prints the number of files checked; errors include the file and field.
+### 6.2 Check glossary files
 
-   ```powershell
-   .\glossary_tools\.venv\Scripts\python.exe .\glossary_tools\check_terms.py
-   ```
-   Example success output:
+Checks term and category YAML syntax and structure against their schemas. Errors include the file and field.
 
-   ```text
-   Checked <number> term file(s) and <number> category file(s); YAML syntax and structure are valid.
-   ```
-2. Create and open an Excel table of glossary terms grouped by category. The workbook is opened in the system temporary folder, not in the repository.
+```powershell
+.\glossary_tools\.venv\Scripts\python.exe .\glossary_tools\check_terms.py
+```
 
-   ```powershell
-   .\glossary_tools\.venv\Scripts\python.exe .\glossary_tools\glossary_table.py .\glossary
-   ```
-   Example output:
+### 6.3 Create the Excel table
 
-   ```text
-   Terms per category:
-     <category name>: <number> terms (with description)
-   Total: <number> terms in <number> categories
-   Opening in Excel...
-   ```
-3. Generate a PDF glossary inside the repository at `docs/glossary.pdf`. Any file warnings are printed below the summary.
+Creates and opens an Excel table of glossary terms grouped by category. The workbook opens from the system temporary folder; it is not saved in the repository.
 
-   ```powershell
-   .\glossary_tools\.venv\Scripts\python.exe .\glossary_tools\pdf.py .\glossary --out .\docs\glossary.pdf
-   ```
-   Example output:
+```powershell
+.\glossary_tools\.venv\Scripts\python.exe .\glossary_tools\glossary_table.py .\glossary
+```
 
-   ```text
-   <number> terms, <number> categories -> docs\glossary.pdf
-   ```
-4. To save a separate copy on your Windows Desktop, use this command. Windows resolves each user's configured Desktop path, including OneDrive-redirected Desktops.
+### 6.4 Create the PDF
 
-   ```powershell
-   & .\glossary_tools\.venv\Scripts\python.exe .\glossary_tools\pdf.py .\glossary --out (Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::Desktop)) 'glossary.pdf')
-   ```
-   Example output:
+Generates a PDF glossary at `docs/glossary.pdf`. Any file warnings are printed below the summary.
 
-   ```text
-   <number> terms, <number> categories -> <your Desktop>\glossary.pdf
-   ```
+```powershell
+.\glossary_tools\.venv\Scripts\python.exe .\glossary_tools\pdf.py .\glossary --out .\docs\glossary.pdf
+```
+
+To save a separate copy on your Windows Desktop, use this command. Windows resolves each user's configured Desktop path, including OneDrive-redirected Desktops:
+
+```powershell
+& .\glossary_tools\.venv\Scripts\python.exe .\glossary_tools\pdf.py .\glossary --out (Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::Desktop)) 'glossary.pdf')
+```
 
 ## 7. Public glossary website
 
@@ -201,7 +180,7 @@ To preview it locally in VS Code:
 
 3. Open `dist/site/index.html` in VS Code and click **Show Preview** in the editor title bar. The preview is local to your computer.
 
-### Publish online
+### 7.1 Publish online
 
 The GitHub Actions workflow in `.github/workflows/pages.yml` builds and publishes `dist/site` when changes reach `main`. To enable publishing, merge the workflow to `main`, then select **Settings > Pages > Build and deployment > GitHub Actions**. The resulting site URL is `https://silvia-alvarez-diaz-a21.github.io/spent-fuel-dissolution-glossary/`.
 
