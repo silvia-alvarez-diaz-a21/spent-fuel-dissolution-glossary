@@ -59,25 +59,14 @@ The repository is organized into the following directories and files:
 ```
 spent-fuel-dissolution-glossary/
 │
-├── .github/                              GitHub feedback forms for readers
-│   ├── ISSUE_TEMPLATE/
-│   │   ├── term-feedback.yml              Suggest a term or correct an existing entry
-│   │   ├── scientific-concern.yml         Report a scientific or terminology concern
-│   │   └── general-suggestion.yml         Suggest a general improvement
-│   └── workflows/
-│       └── pages.yml                      Build and publish the public glossary site
-│
-├── .vscode/                               VS Code preview recommendation and settings
-│   ├── extensions.json                    Recommend Microsoft Live Preview
-│   └── settings.json                      Open Live Preview inside VS Code
-│
-├── docs/                                 Project documentation and guidelines
+├── docs/                                  Project documentation and source workbook
 │   ├── Glossary_merged.xlsx               Merged source glossary workbook
-│   ├── README.md                         Project overview and repository documentation
-│   ├── TERM_BACKLOG.md                   Candidate terms from the original Glossary.xlsx
-│   └── WRITING_GUIDE.md                  Guidance for writing and reviewing glossary terms
+│   ├── README.md                          Project overview and repository documentation
+│   ├── TERM_BACKLOG.md                    Candidate terms and working notes
+│   └── WRITING_GUIDE.md                   Guidance for writing and reviewing terms
 │
-├── glossary/                             Main glossary, organized into scientific categories
+├── dist/                                  Generated output (ignored by Git)
+├── glossary/                              Term and category YAML files
 │   ├── deep-geological-repository/
 │   ├── experimental-techniques/
 │   ├── fuel-microstructure-and-phases/
@@ -85,36 +74,42 @@ spent-fuel-dissolution-glossary/
 │   ├── nuclear-fuel/
 │   ├── quantities-and-units/
 │   └── sf-dissolution/
-│       ├── _category.yaml                Category name, description and metadata
-│       ├── term-id-1.yaml                Individual glossary term
-│       ├── term-id-2.yaml                Individual glossary term
-│       └── term-id-3.yaml                Individual glossary term
+│       ├── _category.yaml                 Category metadata
+│       └── term-id.yaml                   Individual glossary terms
 │
-├── glossary_tools/                       Python tools for checking and exporting the glossary
-│   ├── .venv/                            Local Python environment (ignored by Git; create once)
-│   ├── check_terms.py                    Check term and category YAML syntax and structure
-│   ├── glossary_table.py                 Create an Excel table grouped by category
-│   └── pdf.py                            Export the glossary as a PDF
+├── glossary_tools/                        Python tools for checking and exporting the glossary
+│   ├── .venv/                             Local Python environment (ignored by Git)
+│   ├── check_terms.py                     Check term and category YAML files
+│   ├── glossary_table.py                  Create an Excel table grouped by category
+│   └── pdf.py                             Export the glossary as a PDF
 │
-├── schema/                               JSON Schemas defining the structure of glossary data
-│   ├── category.schema.json              Validation rules for category descriptions
-│   └── term.schema.json                  Validation rules for individual glossary terms
+├── schema/                                JSON Schemas for categories and terms
+│   ├── category.schema.json
+│   └── term.schema.json
 │
-├── templates/                            Templates for creating new glossary entries
-│   ├── _category.yaml                    Blank category template
-│   ├── term.example.yaml                 Completed example (FIAP)
-│   └── term.yaml                         Blank term template with field explanations
+├── templates/                             Templates for new glossary entries
+│   ├── _category.yaml
+│   ├── term.example.yaml
+│   └── term.yaml
 │
 ├── website/                               Source files for the static glossary website
-│   ├── app.js                             Search, category navigation, and term details
-│   ├── build_site.py                      Build the self-contained website from glossary YAML
-│   ├── index.template.html                Website page template
-│   └── site.css                           Website styling
+│   ├── app.js
+│   ├── build_site.py
+│   ├── index.template.html
+│   └── site.css
 │
-├── .flake8                               Python code style configuration
-├── .gitignore                            Files and directories excluded from Git
-├── .gitlab-ci.yml                        GitLab continuous integration configuration
-└── requirements.txt                      Required Python packages and dependencies
+├── .flake8                                Python code style configuration
+├── .gitignore                             Files and directories excluded from Git
+├── .gitlab-ci.yml                         GitLab continuous integration configuration
+├── requirements.txt                       Required Python packages and dependencies
+├── .vscode/                               VS Code settings and extension recommendations
+│   ├── extensions.json
+│   └── settings.json
+└── .github/                               GitHub issue templates
+    └── ISSUE_TEMPLATE/
+        ├── general-suggestion.yml
+        ├── scientific-concern.yml
+        └── term-feedback.yml
 ```
 
 Each category folder contains a `_category.yaml` file describing the category and individual YAML files representing its glossary terms. Each term file is named after its unique identifier (`id/`) and follows the structure defined in `templates/term.yaml`.
