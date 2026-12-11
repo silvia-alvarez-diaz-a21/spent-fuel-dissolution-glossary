@@ -55,6 +55,12 @@ The repository is organized into the following directories and files:
 ```
 spent-fuel-dissolution-glossary/
 │
+├── .github/                              GitHub feedback forms for readers
+│   └── ISSUE_TEMPLATE/
+│       ├── term-feedback.yml              Suggest a term or correct an existing entry
+│       ├── scientific-concern.yml         Report a scientific or terminology concern
+│       └── general-suggestion.yml         Suggest a general improvement
+│
 ├── docs/                                 Project documentation and guidelines
 │   ├── README.md                         Project overview and repository documentation
 │   ├── TERM_BACKLOG.md                   Candidate terms from the original Glossary.xlsx
@@ -167,3 +173,13 @@ The install command either installs missing packages or reports that they are al
    ```text
    <number> terms, <number> categories -> <your Desktop>\glossary.pdf
    ```
+
+## 7. Feedback and corrections
+
+Readers can use these GitHub forms to suggest changes. Please include the term ID and supporting references when relevant:
+
+* [Suggest a term or correct an existing entry](https://github.com/silvia-alvarez-diaz-a21/spent-fuel-dissolution-glossary/issues/new?template=term-feedback.yml)
+* [Report a scientific or terminology concern](https://github.com/silvia-alvarez-diaz-a21/spent-fuel-dissolution-glossary/issues/new?template=scientific-concern.yml)
+* [Suggest a general improvement](https://github.com/silvia-alvarez-diaz-a21/spent-fuel-dissolution-glossary/issues/new?template=general-suggestion.yml)
+
+Submissions are reviewed by the glossary maintainers before changes are made. These forms require GitHub Issues to be enabled and accessible to the reader.

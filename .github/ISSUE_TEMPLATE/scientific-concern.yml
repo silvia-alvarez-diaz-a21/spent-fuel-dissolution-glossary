@@ -1,0 +1,49 @@
+name: Report a scientific concern
+description: Report a concern about scientific accuracy, scope, or terminology.
+title: "[Scientific concern] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to report a scientific or terminology concern about the glossary. Please provide enough detail for maintainers to review it.
+  - type: input
+    id: term
+    attributes:
+      label: Term name or ID
+      placeholder: For example, oxygen-potential
+    validations:
+      required: true
+  - type: dropdown
+    id: concern_type
+    attributes:
+      label: Concern type
+      options:
+        - Scientific accuracy
+        - Definition or scope
+        - Terminology or classification
+        - Related terms
+        - References or evidence
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: concern
+    attributes:
+      label: What is the concern?
+      description: Identify the statement or relationship and explain why it may be incorrect or misleading.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting evidence or references
+      description: Provide a citation, DOI, URL, and page or section where possible. If you do not have a source, explain what should be reviewed.
+    validations:
+      required: true
+  - type: textarea
+    id: suggested_resolution
+    attributes:
+      label: Suggested resolution
+      description: Optional proposed correction or next step.
+    validations:
+      required: false
