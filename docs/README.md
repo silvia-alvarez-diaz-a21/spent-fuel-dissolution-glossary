@@ -1,5 +1,9 @@
 # Spent Fuel Dissolution Glossary
 
+**[Browse the public glossary](https://silvia-alvarez-diaz-a21.github.io/spent-fuel-dissolution-glossary/)**
+
+The website link will become active after the Pages workflow is merged to `main` and GitHub Pages is enabled.
+
 ## 1. Project purpose
 
 The **Spent Fuel Dissolution Glossary** is a controlled vocabulary developed to support the spent nuclear fuel leaching and dissolution database (snf-db-app). Its purpose is to establish a consistent and structured definition of the scientific concepts, parameters, and terminology used to describe spent nuclear fuel dissolution experiments.
@@ -56,12 +60,19 @@ The repository is organized into the following directories and files:
 spent-fuel-dissolution-glossary/
 │
 ├── .github/                              GitHub feedback forms for readers
-│   └── ISSUE_TEMPLATE/
-│       ├── term-feedback.yml              Suggest a term or correct an existing entry
-│       ├── scientific-concern.yml         Report a scientific or terminology concern
-│       └── general-suggestion.yml         Suggest a general improvement
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── term-feedback.yml              Suggest a term or correct an existing entry
+│   │   ├── scientific-concern.yml         Report a scientific or terminology concern
+│   │   └── general-suggestion.yml         Suggest a general improvement
+│   └── workflows/
+│       └── pages.yml                      Build and publish the public glossary site
+│
+├── .vscode/                               VS Code preview recommendation and settings
+│   ├── extensions.json                    Recommend Microsoft Live Preview
+│   └── settings.json                      Open Live Preview inside VS Code
 │
 ├── docs/                                 Project documentation and guidelines
+│   ├── Glossary_merged.xlsx               Merged source glossary workbook
 │   ├── README.md                         Project overview and repository documentation
 │   ├── TERM_BACKLOG.md                   Candidate terms from the original Glossary.xlsx
 │   └── WRITING_GUIDE.md                  Guidance for writing and reviewing glossary terms
@@ -93,6 +104,12 @@ spent-fuel-dissolution-glossary/
 │   ├── _category.yaml                    Blank category template
 │   ├── term.example.yaml                 Completed example (FIAP)
 │   └── term.yaml                         Blank term template with field explanations
+│
+├── website/                               Source files for the static glossary website
+│   ├── app.js                             Search, category navigation, and term details
+│   ├── build_site.py                      Build the self-contained website from glossary YAML
+│   ├── index.template.html                Website page template
+│   └── site.css                           Website styling
 │
 ├── .flake8                               Python code style configuration
 ├── .gitignore                            Files and directories excluded from Git
@@ -174,9 +191,30 @@ The install command either installs missing packages or reports that they are al
    <number> terms, <number> categories -> <your Desktop>\glossary.pdf
    ```
 
-## 7. Feedback and corrections
+## 7. Public glossary website
 
-Readers can use these GitHub forms to suggest changes. Please include the term ID and supporting references when relevant:
+The searchable website lets readers browse categories and search glossary terms, synonyms, abbreviations, and descriptions. It is generated as a single self-contained HTML page; repository documentation and source files are not part of the published site.
+
+To preview it locally in VS Code:
+
+1. Install the recommended Microsoft **Live Preview** extension if VS Code prompts you.
+2. Build the page from the repository root:
+
+```powershell
+& .\glossary_tools\.venv\Scripts\python.exe .\website\build_site.py --out .\dist\site
+```
+
+3. Open `dist/site/index.html` in VS Code and click **Show Preview** in the editor title bar. The preview is local to your computer.
+
+### Publish online
+
+The GitHub Actions workflow in `.github/workflows/pages.yml` builds and publishes `dist/site` when changes reach `main`. To enable publishing, merge the workflow to `main`, then select **Settings > Pages > Build and deployment > GitHub Actions**. The resulting site URL is `https://silvia-alvarez-diaz-a21.github.io/spent-fuel-dissolution-glossary/`.
+
+The repository can remain private only if its GitHub plan and organization settings allow public GitHub Pages from a private repository. Otherwise, the source repository must be public or the generated site must be published from a separate public repository.
+
+## 8. Feedback and corrections
+
+Readers with access to the repository's GitHub Issues can use these forms to suggest changes. Please include the term ID and supporting references when relevant:
 
 * [Suggest a term or correct an existing entry](https://github.com/silvia-alvarez-diaz-a21/spent-fuel-dissolution-glossary/issues/new?template=term-feedback.yml)
 * [Report a scientific or terminology concern](https://github.com/silvia-alvarez-diaz-a21/spent-fuel-dissolution-glossary/issues/new?template=scientific-concern.yml)
