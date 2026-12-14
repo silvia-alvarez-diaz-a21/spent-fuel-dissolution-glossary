@@ -27,10 +27,18 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: dissolution
-    relation: related-to
-  - id: precipitation
-    relation: opposite-of
+    - {id: oxidation-reduction-and-redox-conditions, relation: depends-on}
+    - {id: pore-water, relation: depends-on}
+    - {id: young-cement-water, relation: depends-on}
+    - {id: dissolution, relation: influences}
+    - {id: fiap, relation: influences}
+    - {id: leaching, relation: influences}
+    - {id: precipitation, relation: influences}
+    - {id: secondary-phase, relation: influences}
+    - {id: performance-assessment, relation: input-of}
+    - {id: actinides, relation: related-to}
+    - {id: lanthanides, relation: related-to}
+    - {id: single-pass-flow-through, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
@@ -47,21 +55,20 @@ references:
       EURAD-2 (2025). Deliverable D8.1: SAREC initial state-of-the-art report. Work package 8,
       Release of safety relevant radionuclides from spent nuclear fuel under deep disposal
       conditions (SAREC).
-    doi: ""
     url: "https://www.ejp-eurad.eu/publications/eurad-2-d81-sarec-initial-sota"
     pages: ""
+
   - id: ch104
     type: website
     citation: >-
       Western Oregon University. CH104: Chemistry and the Environment, Chapter 7: Solutions.
-    doi: ""
     url: "https://wou.edu/chemistry/courses/online-chemistry-textbooks/3890-2/ch104-chapter-7-solutions/"
     pages: ""
+
   - id: ebsco
     type: website
     citation: >-
       EBSCO Research Starters: Solubility.
-    doi: ""
     url: "https://www.ebsco.com"
     pages: ""
 
@@ -72,4 +79,5 @@ updated: "2026-11-12"
 
 # 6. Other names
 synonyms:
-  - {label: "solubility limit", type: narrower-usage, lang: en}
+  - label: solubility limit
+    type: narrower-usage

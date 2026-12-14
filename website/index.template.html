@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f4">
+  <meta name="description" content="Search the Spent Fuel Dissolution Glossary.">
+  <title>Spent Fuel Dissolution Glossary</title>
+  <style>__STYLES__</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="monogram" aria-hidden="true">SF<span>G</span></div>
+      <div class="title-block">
+        <p class="eyebrow">EURAD-2 · SAREC</p>
+        <h1>Spent Fuel Dissolution Glossary</h1>
+      </div>
+      <p class="total" id="total"></p>
+    </div>
+  </header>
+
+  <main>
+    <section class="searchbar" aria-label="Search glossary">
+      <label class="search-field">
+        <span class="search-label">Search</span>
+        <input id="search" type="search" autocomplete="off" placeholder="Term, synonym, abbreviation, or phrase" aria-describedby="result-count">
+      </label>
+      <button id="clear-search" class="clear-button" type="button" aria-label="Clear search">Clear</button>
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+    </section>
+
+    <div class="browser-layout">
+      <aside class="categories-panel" aria-label="Glossary categories">
+        <h2>Categories</h2>
+        <nav id="category-list" class="category-list"></nav>
+      </aside>
+
+      <section class="results-panel" aria-label="Glossary terms">
+        <div class="panel-heading">
+          <h2 id="results-heading">All terms</h2>
+          <span id="visible-count" class="visible-count"></span>
+        </div>
+        <div id="results" class="results-list" role="list"></div>
+      </section>
+
+      <article id="detail" class="detail-panel" aria-live="polite" aria-label="Selected glossary term"></article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span id="footer-count"></span>
+    <span>EURAD-2 · SAREC</span>
+  </footer>
+
+  <script id="glossary-data" type="application/json">__DATA__</script>
+  <script>__APP__</script>
+</body>
+</html>

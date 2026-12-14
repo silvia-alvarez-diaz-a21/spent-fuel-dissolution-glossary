@@ -2,7 +2,7 @@
 
 # 1. Basic Information
 id: redox
-term: Oxidation, reduction and redox conditions
+term: Oxidation and reduction conditions
 abbreviation: ""
 category: sf-dissolution
 tags: [redox, oxidation, reduction, chemistry]
@@ -29,8 +29,16 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: dissolution
-    relation: related-to
+    - {id: dissolution, relation: influences}
+    - {id: leaching, relation: influences}
+    - {id: precipitation, relation: influences}
+    - {id: secondary-phase, relation: influences}
+    - {id: solubility, relation: influences}
+    - {id: actinides, relation: related-to}
+    - {id: engineered-barrier-system, relation: related-to}
+    - {id: epsilon-particles, relation: related-to}
+    - {id: oxygen-potential, relation: related-to}
+    - {id: pore-water, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
@@ -47,14 +55,13 @@ references:
       EURAD-2 (2025). Deliverable D8.1: SAREC initial state-of-the-art report. Work package 8,
       Release of safety relevant radionuclides from spent nuclear fuel under deep disposal
       conditions (SAREC).
-    doi: ""
     url: "https://www.ejp-eurad.eu/publications/eurad-2-d81-sarec-initial-sota"
     pages: ""
+
   - id: wikipedia-redox
     type: website
     citation: >-
       Wikipedia. Redox.
-    doi: ""
     url: "https://en.wikipedia.org/wiki/Redox"
     pages: ""
 
@@ -65,6 +72,9 @@ updated: "2026-11-12"
 
 # 6. Other names
 synonyms:
-  - {label: "redox conditions", type: narrower-usage, lang: en}
-  - {label: "oxidation", type: narrower-usage, lang: en}
-  - {label: "reduction", type: narrower-usage, lang: en}
+  - label: redox conditions
+    type: exact
+  - label: oxidation
+    type: broader-usage
+  - label: reduction
+    type: broader-usage

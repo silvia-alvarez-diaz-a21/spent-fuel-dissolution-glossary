@@ -1,0 +1,14 @@
+{
+  "explorer.sortOrder": "filesFirst",
+  "files.exclude": {
+    ".flake8": true,
+    ".gitignore": true,
+    ".gitlab-ci.yml": true,
+    "requirements.txt": true,
+    ".vscode": true,
+    ".github": true
+  },
+  "livePreview.openPreviewTarget": "Embedded Preview",
+  "livePreview.useIntegratedBrowser": true,
+  "livePreview.defaultPreviewPath": "dist/site/index.html"
+}

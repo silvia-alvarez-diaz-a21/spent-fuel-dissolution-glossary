@@ -1,91 +1,106 @@
 # Writing guide
 
 The glossary explains, term by term, the concepts of spent fuel leaching and dissolution experiments that
-appear in the SNF database (`snf-db-app`). Each term is a YAML file and each folder is a category.
+appear in the SNF database (`snf-db-app`) in addition to any other term that might be ralted with the same topic. Each term is a YAML file and each folder is a category, inside glossary.
 
-## 1. Set up the environment (once)
+## 1. Create a term
 
-```
-cd spent-fuel-dissolution-glossary
-py -3 -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
-```
+1. **Choose the category** (folder) the term belongs to. If it doesn't exist, create a new folder, copy `templates/_category.yaml` into it, and fill in the category description and sources.
+2. Check `docs/TERM_BACKLOG.md` for existing notes and references about the term.
+3. **Choose an ID** : English, lowercase, short and descriptive (e.g. `fiap`, `burnup`, `instant-release-fraction`).
+4. **Create the term file** :
 
-## 2. Create a term
+* Create a new YAML file inside the appropriate category folder.
+* Name it using the term ID (e.g. `leachant.yaml`).
+* Copy the contents of `templates/term.yaml` into it.
+* Fill in the fields following the template comments.
 
-1. Choose the category (folder) it belongs to, e.g. `sf-dissolution`. If none fits, create the
-   folder and copy `templates/_category.yaml` into it, filled in (with the references of its
-   description in `source`).
-   Before writing a term, check `docs/TERM_BACKLOG.md`: it may already have notes and sources for it.
-2. Choose the `id`: English, lowercase with hyphens, short and stable (`fiap`, `burnup`,
-   `instant-release-fraction`).
-3. Create the file from the template:
-   ```
-   .venv\Scripts\python -m glossary_tools new sf-dissolution leachant
-   ```
-   This creates `glossary/sf-dissolution/leachant.yaml` with the `id`, the category and the dates
-   already filled in.
-4. Fill it in following the comments of the template. `templates/term.example.yaml` is a complete example, and
-   `glossary/sf-dissolution/leaching.yaml` is a real term.
-5. Check it:
-   ```
-   .venv\Scripts\python -m glossary_tools validate
-   ```
-   **Errors** must be fixed. **Warnings** are normal while terms are missing: for example,
-   "related term 'x' is not a term yet" disappears once the term `x` is written.
+## 2. Content rules
 
-## 3. Content rules
+- **References:** Support definitions and factual claims with sources. Set each reference's `type` to the
+  closest match below, and provide a full citation (authors, year, title, journal or publisher, volume,
+  pages) plus a URL and relevant pages, sections, or tables when available.
 
-- **Language:** terms, definitions and descriptions are written in English. Labels in other languages go in
-  `translations` (e.g. `es:`, `fr:`).
+  | Reference type      | Use for                                                             |
+  | ------------------- | ------------------------------------------------------------------- |
+  | `article`         | Journal articles and other research papers.                         |
+  | `report`          | Technical reports, project deliverables, and institutional reports. |
+  | `book`            | Books and textbooks.                                                |
+  | `standard`        | Formal standards and technical specifications.                      |
+  | `thesis`          | Academic theses and dissertations.                                  |
+  | `website`         | Authoritative webpages that do not fit another type.                |
+  | `database`        | Scientific or technical databases.                                  |
+  | `glossary`        | Other glossaries and terminology sources.                           |
+  | `training-course` | Course notes and training materials.                                |
+  | `other`           | A source type not covered above.                                    |
+- **Synonyms:** only other names of the same concept. Similar but different concepts go in `related_terms`.
+- **Related terms:** each item is `{id, relation}`, and `id` must identify another term, not a category.
+  Choose the most specific applicable relation:
+
+  | Relation                     | Use when                                                                                                                     |
+  | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+  | `related-to`               | The concepts are connected, but no more specific relation fits.                                                              |
+  | `see-also`                 | A useful cross-reference for readers, without a direct semantic relationship.                                                |
+  | `broader` / `narrower`   | One concept is more general (`broader`) or more specific (`narrower`) than the other.                                    |
+  | `part-of` / `has-part`   | One concept is a component of (`part-of`) or contains (`has-part`) another; for example, a pellet is part of a fuel rod. |
+  | `depends-on`               | A concept or process requires another concept or condition.                                                                  |
+  | `influences`               | One concept or process affects another.                                                                                      |
+  | `input-of` / `result-of` | A concept is used as an input to, or produced as a result of, a process.                                                     |
+  | `measured-by`              | A quantity or phenomenon is measured using a method or instrument.                                                           |
+  | `applied-to`               | A method or process is used on a material, object, or system.                                                                |
+  | `precedes` / `follows`   | Concepts or processes occur in a defined sequence.                                                                           |
+  | `opposite-of`              | The concepts describe opposing states or processes.                                                                          |
+
+  Use the relation names exactly as listed in the term schema. For reciprocal pairs (`broader`/`narrower`
+  and `part-of`/`has-part`), add the corresponding relation to the other term when appropriate.
 - **Definition:** one or two self-contained sentences, with no citations inside. Everything else goes in
   `description`.
 - **Do not guess:** if a value is unknown (typical range, unit, DOI…), leave the field empty. Empty is better
   than doubtful.
-- **Every statement has a source** in `references`: full citation (authors, year, title, journal or
-  publisher, volume, pages), DOI or URL when available, and the pages or table used.
-- **Synonyms:** only other names of the same concept, with their type (`exact`, `abbreviation`,
-  `spelling-variant`, `deprecated`…). Similar but different concepts go in `related_terms`.
-- **Related terms:** each item is `{id, relation}`, and `id` is the id of another term (not a category).
-  Use only the relations listed in the template. `broader` is the more general concept and `narrower` the
-  more specific one; `part-of` / `has-part` is for physical components (pellet part-of fuel-rod). List both
-  sides: if `fiap` has `{id: release-fraction, relation: broader}`, `release-fraction` should have
-  `{id: fiap, relation: narrower}`.
-- **Database:** in `db_mapping`, the table and column of `snf-db-app` (`backend/schema_v2.json`) and the header
-  of the upload Excel template. The validator checks that the column exists.
 - **Units:** in `units`, the SI unit (`si`), the unit as stored in the database (`db`) and, in `other`, the
   ones found in papers (optionally with their conversion: `{unit: "1 (fraction)", to_db_unit: "x * 100"}`).
-- **Controlled values:** if the term only takes some values (e.g. the type of experiment: `Batch`,
-  `Replenishment`, `Dynamic`), list them in `allowed_values`, each with its definition.
+- **Synonyms:** only other names of the same concept. Similar but different concepts go in `related_terms`.
+- **Language:** terms, definitions and descriptions are written in English. Labels in other languages go in
+  `translations` (e.g. `es:`, `fr:`).
 
-## 4. Status and review
+## 3. Status and review
 
-| Status | When |
-|---|---|
-| `draft` | being written |
-| `review` | finished, waiting for review |
-| `approved` | reviewed: needs at least one reviewer in `reviewers` and one reference or standard |
-| `deprecated` | no longer used: give the term that replaces it in `replaced_by` |
+| Status         | When                                                                                 |
+| -------------- | ------------------------------------------------------------------------------------ |
+| `draft`      | being written                                                                        |
+| `review`     | finished, waiting for review                                                         |
+| `approved`   | reviewed: needs at least one reviewer in `reviewers` and one reference or standard |
+| `deprecated` | no longer used: give the term that replaces it in `replaced_by`                    |
 
-On every edit, update `updated` and add a line to `history`. The `id` of an approved term never changes,
-because the APIs use it as the key.
+## 4. View and share the glossary
 
-## 5. Share the glossary
+Use the PDF export tool for a formatted document to read or share, or the Excel table tool to browse glossary terms grouped by category. See section 6 of `docs/README.md` for how to run these tools.
 
+## 5. Check and commit changes
+
+If the repository has a shared remote, first get the latest changes before editing:
+
+```powershell
+git pull --rebase
 ```
-.venv\Scripts\python -m glossary_tools pdf     # dist/glossary.pdf
-.venv\Scripts\python -m glossary_tools word    # dist/glossary.docx (editable; update the contents when Word asks)
+
+After adding or editing term files, run the structural checker from the repository root:
+
+```powershell
+.\glossary_tools\.venv\Scripts\python.exe .\glossary_tools\check_terms.py
 ```
 
-Add `--approved-only` to leave out the terms that are not approved yet.
+The checker reports YAML syntax or schema problems by file and field. Fix the reported issues, then run it again. Repeat until it reports that all term and category files are valid. This checks structure and formatting, not scientific accuracy; review the content and sources as well.
 
-## 6. Commit the changes
+When the check is clean, stage the files you changed and commit them:
 
-Before each commit, `validate` without errors and `pytest` passing:
-
-```
-.venv\Scripts\python -m glossary_tools validate
-.venv\Scripts\python -m pytest
-git add glossary
+```powershell
+git add glossary/sf-dissolution/fiap.yaml
 git commit -m "glossary: add fiap"
+```
+
+Replace the example path and commit message with the files and term ID for your change. If you are using a remote repository, publish the commit with:
+
+```powershell
+git push
 ```

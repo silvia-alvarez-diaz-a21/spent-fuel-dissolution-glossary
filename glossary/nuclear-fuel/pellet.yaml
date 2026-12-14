@@ -3,10 +3,7 @@ id: pellet
 term: Pellet
 abbreviation: ""
 category: nuclear-fuel
-tags:
-  - nuclear-fuel
-  - fuel-fabrication
-  - light-water-reactors
+tags: [nuclear-fuel, fuel-fabrication, light-water-reactors]
 status: draft
 
 # 2. Scientific Content
@@ -25,17 +22,26 @@ description: >
   in which fission reactions take place, generating heat for energy
   production.
 
-notes: []
+notes: [ Pellet density :Pure, fully dense UO₂ has a theoretical density of 10.97 g/cm³, while sintered pellets used in reactors are manufactured to around 90–97% of that theoretical value (~10–10.6 g/cm³) to leave microscopic pores that accommodate fission gases.There is a differnce between the theoretical density and the actual density of sintered UO₂ pellets.]
 pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: fuel-rod
-    relation: part-of
-  - id: cladding
-    relation: related-to
-  - id: nuclear-fuel
-    relation: broader
+    - {id: rod, relation: part-of}
+    - {id: grain, relation: has-part}
+    - {id: high-burnup-structure, relation: has-part}
+    - {id: sintering, relation: follows}
+    - {id: doping, relation: measured-by}
+    - {id: wet-coating-method, relation: measured-by}
+    - {id: accident-tolerant-fuel, relation: related-to}
+    - {id: adopt-fuel, relation: related-to}
+    - {id: cladding, relation: related-to}
+    - {id: enrichment, relation: related-to}
+    - {id: fuel-cracking, relation: related-to}
+    - {id: linear-heat-generation-rate, relation: related-to}
+    - {id: mixed-oxide-fuel, relation: related-to}
+    - {id: pellet-cladding-interaction, relation: related-to}
+    - {id: swelling, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
@@ -52,7 +58,6 @@ references:
     citation: >
       IAEA, Basic Professional Training Course: Fuel Cycle, Spent Fuel
       Management and Transport of Radioactive Materials.
-    doi: ""
     url: ""
     pages: ""
 
@@ -60,11 +65,10 @@ references:
     type: glossary
     citation: >
       IAEA, IAEA Safety Glossary, 2007 Edition.
-    doi: ""
     url: https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1290_web.pdf
     pages: ""
 
-authors: []
+authors: [Stefanos Koutris]
 reviewers: []
 created: "2026-11-16"
 updated: "2026-11-16"

@@ -4,17 +4,10 @@ term: "ADOPT Fuel"
 abbreviation: "ADOPT"
 category: "nuclear-fuel"
 status: draft
-tags:
-  - UO2
-  - doping
-  - chromia
-  - alumina
-  - grain-growth
-  - fission-gas-release
-  - accident-tolerant-fuel
+tags: [UO2 doping, chromia, alumina, grain-growth, fission-gas-release, accident-tolerant-fuel] 
 
 # 2. Scientific Content
-definition: "An advanced uranium dioxide (UO2) nuclear fuel pellet doped with small amounts of chromia (Cr2O3) and alumina (Al2O3), developed as part of Westinghouse's EnCore® fuel programme to improve fuel performance and fuel-cycle economics."
+definition: An advanced uranium dioxide (UO2) nuclear fuel pellet doped with small amounts of chromia (Cr2O3) and alumina (Al2O3), developed as part of Westinghouse's EnCore® fuel programme to improve fuel performance and fuel-cycle economics.
 
 description: |
   ADOPT fuel is an enhanced UO2 fuel pellet developed by Westinghouse. Its
@@ -32,23 +25,20 @@ description: |
   relevant to accident tolerance.
 
 notes:
-  - "Chromia and alumina are added in relatively small concentrations."
-  - "Larger grains can reduce fission gas release by increasing the effective diffusion path within the grains."
-  - "The effects on density and microstructure depend on dopant concentrations and fabrication conditions."
-  - "ADOPT is a doped UO2 fuel design; it should not be confused with entirely different accident-tolerant fuel concepts."
+  - ADOPT is a doped UO2 fuel design; it should not be confused with entirely different accident-tolerant fuel concepts.
 
 pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: "uo2-fuel"
-    relation: "related-to"
-  - id: "grain"
-    relation: "related-to"
-  - id: "fission-gas-release"
-    relation: "related-to"
-  - id: "sintering"
-    relation: "depends-on"
+  - {id: accident-tolerant-fuel, relation: broader}
+  - {id: doping, relation: depends-on}
+  - {id: sintering, relation: depends-on}
+  - {id: dissolution, relation: influences}
+  - {id: fission-gas-release, relation: influences}
+  - {id: grain, relation: related-to}
+  - {id: pellet, relation: related-to}
+  - {id: wet-coating-method, relation: see-also}
 
 # 4. Formula and Units
 formula: ""
@@ -63,21 +53,20 @@ units:
 references:
   - type: "website"
     citation: "Westinghouse Nuclear. ADOPT fuel."
-    doi: ""
     url: ""
     pages: ""
 
   - type: "article"
     citation: "Aqueous leaching of ADOPT and standard UO2 spent nuclear fuel under H2 atmosphere. MRS Advances, 2020."
-    doi: "10.1557/adv.2020.69"
     url: "https://doi.org/10.1557/adv.2020.69"
     pages: ""
 
-authors: ["Stefanos Koutris"]
+authors: [Stefanos Koutris]
 reviewers: []
 created: "2026-11-12"
 updated: "2026-11-12"
 
 # 6. Other names (optional)
 synonyms:
-  - {label: "Advanced Doped Pellet Technology", type: exact, lang: en}
+  - label: Advanced Doped Pellet Technology
+    type: exact

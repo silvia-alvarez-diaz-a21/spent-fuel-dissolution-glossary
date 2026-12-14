@@ -1,3 +1,4 @@
+# Local and generated files Git should leave untracked.
 .claude/
 .venv/
 dist/

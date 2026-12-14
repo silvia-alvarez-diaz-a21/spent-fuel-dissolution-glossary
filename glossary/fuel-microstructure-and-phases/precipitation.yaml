@@ -1,4 +1,3 @@
-# Imported from first Glossary.xlsx by Stefanos Koutris (sheet '2nd Deliverable' row 20; sheet 'Eurad2D8.1' row 71).
 
 # 1. Basic Information
 id: precipitation
@@ -10,7 +9,7 @@ status: draft
 
 # 2. Scientific Content
 definition: >-
-  Formation of precipitates when segregated non-volatile elements exceed their solubility limits
+  Formation of precipitates (solid formations-phases) when segregated non-volatile elements exceed their solubility limits
   in the UO2 lattice.
 
 description: >-
@@ -25,12 +24,16 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: fission-product-segregation
-    relation: depends-on
-  - id: secondary-phase
-    relation: related-to
-  - id: solubility
-    relation: opposite-of
+  - {id: coprecipitation, relation: narrower}
+  - {id: oxidation-reduction-and-redox-conditions, relation: depends-on}
+  - {id: solubility, relation: depends-on}
+  - {id: epsilon-particles, relation: influences}
+  - {id: grey-phase, relation: influences}
+  - {id: secondary-phase, relation: precedes}
+  - {id: fission-product-segregation, relation: follows}
+  - {id: transmission-electron-microscopy, relation: measured-by}
+  - {id: dissolution, relation: opposite-of}
+  - {id: grain-boundary-phase-nucleation, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
@@ -46,16 +49,15 @@ references:
     citation: >-
       NDA. Geological Disposal: Waste Package Evolution Status Report. NDA Report no.
       DSSC/451/01.
-    doi: ""
     url: ""
     pages: ""
+
   - id: eurad2-d8.1
     type: report
     citation: >-
       EURAD-2 (2025). Deliverable D8.1: SAREC initial state-of-the-art report. Work package 8,
       Release of safety relevant radionuclides from spent nuclear fuel under deep disposal
       conditions (SAREC).
-    doi: ""
     url: "https://www.ejp-eurad.eu/publications/eurad-2-d81-sarec-initial-sota"
     pages: ""
 

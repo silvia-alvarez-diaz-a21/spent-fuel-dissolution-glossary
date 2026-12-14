@@ -4,14 +4,10 @@ term: "Linear Heat Generation Rate"
 abbreviation: "LHGR"
 category: "irradiated-fuel"
 status: draft
-tags:
-  - nuclear-fuel
-  - fuel-rod
-  - power-density
-  - burnup
+tags: [nuclear-fuel, fuel-rod, power-density, burnup]
 
 # 2. Scientific Content
-definition: "Linear Heat Generation Rate (LHGR) is the thermal power generated per unit length of a nuclear fuel rod, typically expressed in watts per metre (W/m)."
+definition: Linear Heat Generation Rate (LHGR) is the thermal power generated per unit length of a nuclear fuel rod, typically expressed in watts per metre (W/m).
 
 description: |
   LHGR quantifies the rate at which thermal energy is generated along
@@ -43,14 +39,15 @@ pitfalls:
 
 # 3. Related Terms
 related_terms:
-  - id: "burnup"
-    relation: "related-to"
-  - id: "fuel-temperature"
-    relation: "related-to"
-  - id: "power-density"
-    relation: "see-also"
-  - id: "fission-gas-release"
-    relation: "related-to"
+    - {id: bulk-diffusivity, relation: influences}
+    - {id: fission-gas-release, relation: influences}
+    - {id: fission-product-segregation, relation: influences}
+    - {id: fuel-cracking, relation: influences}
+    - {id: pellet-cladding-interaction, relation: influences}
+    - {id: swelling, relation: influences}
+    - {id: volatile-products, relation: influences}
+    - {id: burnup, relation: related-to}
+    - {id: pellet, relation: related-to}
 
 # 4. Formula and Units
 formula: "LHGR = P/L"
@@ -79,12 +76,15 @@ references:
     url: ""
     pages: ""
 
-authors: ["Stefanos Koutris"]
+authors: [Stefanos Koutris]
 reviewers: []
 created: "2026-11-12"
 updated: "2026-11-12"
 
 # 6. Other names (optional)
 synonyms:
-  - {label: "linear power rating", type: exact, lang: en}
-  - {label: "linear power", type: exact, lang: en}
+  - label: linear power rating
+    type: exact
+  - label: linear power
+    type: exact
+ 

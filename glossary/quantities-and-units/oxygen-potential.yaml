@@ -11,29 +11,51 @@ status: draft
 # 2. Scientific Content
 definition: >-
   The thermodynamic driving force for oxygen diffusion in a multicomponent system, expressed as
-  the partial molar Gibbs free energy of oxygen.
+  the partial molar Gibbs free energy of oxygen. When this value isnegative, oxygen is released from the system; when it is positive, oxygen is absorbed by the system.
 
 description: >-
   It determines oxygen redistribution, influencing local chemical reactions, fuel decomposition
-  and dissolution rates.
+  and dissolution rates. Oxygen potential is a measure of the tendency of a material to either gain or lose oxygen. It is an important parameter in understanding the behavior of materials in various chemical environments, particularly in high-temperature applications such as nuclear fuel. 
 
 notes:
   - >-
-    Example: a sintering atmosphere of Ar/4% H2 with an oxygen potential of -510 kJ/mol O2.
+    When ΔG < 0: spontaneous (thermodynamically favorable) forward process.
+  - "When ΔG = 0: the system is at equilibrium."
+  - "When ΔG > 0: non-spontaneous forward process."
+  - >-
+    Oxidation and reduction reactions change the oxidation state of atoms,
+    typically involving electron transfer. Oxygen potential can influence
+    the direction and extent of these processes in a material.
+
 pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: sintering
-    relation: related-to
+  - {id: burnup, relation: depends-on}
+  - {id: doping, relation: depends-on}
+  - {id: bulk-diffusivity, relation: influences}
+  - {id: dissolution, relation: influences}
+  - {id: epsilon-particles, relation: influences}
+  - {id: grey-phase, relation: influences}
+  - {id: sintering, relation: influences}
+  - {id: defect-chemistry, relation: related-to}
+  - {id: oxidation-reduction-and-redox-conditions, relation: related-to}
 
 # 4. Formula and Units
-formula: ""
-formula_variables: []
+formula: "ΔG = ΔH - TΔS"
+formula_variables:
+  - symbol: "ΔG"
+    meaning: "Change in Gibbs free energy"
+  - symbol: "ΔH"
+    meaning: "Change in enthalpy"
+  - symbol: "T"
+    meaning: "Absolute temperature"
+  - symbol: "ΔS"
+    meaning: "Change in entropy"
 units:
   si: "J/mol"
   other: ["kJ/mol O2"]
-
+  
 # 5. References and Contributors
 references:
   - id: piro

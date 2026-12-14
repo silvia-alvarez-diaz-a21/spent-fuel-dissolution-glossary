@@ -3,11 +3,7 @@ id: enrichment
 term: Enrichment
 abbreviation: ""
 category: nuclear-fuel
-tags:
-  - nuclear-fuel
-  - nuclear-fuel-cycle
-  - uranium
-  - enrichment
+tags: [nuclear-fuel, nuclear-fuel-cycle, uranium, enrichment]
 status: draft
 
 # 2. Scientific Content
@@ -31,22 +27,17 @@ notes:
   - >
     Uranium hexafluoride (UF6) is commonly referred to as "hex" in the
     nuclear industry.
-  - >
-    Uranium hexafluoride can also be converted into uranium metal for
-    certain reactor types, rather than being sent for enrichment.
+  - > 
+   
 
 pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: uranium-hexafluoride
-    relation: depends-on
-  - id: yellowcake
-    relation: follows
-  - id: uranium-conversion
-    relation: follows
-  - id: nuclear-fuel
-    relation: part-of
+  - {id: actinides, relation: related-to}
+  - {id: burnup, relation: related-to}
+  - {id: pellet, relation: related-to}
+  - {id: mixed-oxide-fuel, relation: see-also}
 
 # 4. Formula and Units
 formula: ""
@@ -63,11 +54,10 @@ references:
     citation: >
       IAEA, Basic Professional Training Course: Fuel Cycle, Spent Fuel
       Management and Transport of Radioactive Materials.
-    doi: ""
     url: ""
     pages: ""
 
-authors: []
+authors: [Stefanos Koutris]
 reviewers: []
 created: "2026-11-16"
 updated: "2026-11-16"

@@ -36,16 +36,17 @@ pitfalls:
 
 # 3. Related Terms
 related_terms:
-  - id: dissolution
-    relation: related-to
-  - id: leachant
-    relation: depends-on
-  - id: instant-release-fraction
-    relation: related-to
-  - id: matrix-dissolution-rate
-    relation: related-to
-  - id: deep-geological-repository
-    relation: related-to
+    - {id: oxidation-reduction-and-redox-conditions, relation: depends-on}
+    - {id: pore-water, relation: depends-on}
+    - {id: solubility, relation: depends-on}
+    - {id: fiap, relation: influences}
+    - {id: failed-fuel-container, relation: follows}
+    - {id: autoclave, relation: measured-by}
+    - {id: single-pass-flow-through, relation: measured-by}
+    - {id: dissolution, relation: related-to}
+    - {id: hot-cell, relation: related-to}
+    - {id: instant-release-fraction, relation: related-to}
+    - {id: young-cement-water, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
@@ -63,7 +64,6 @@ references:
     citation: >-
       Shoesmith, D. W. (2000). Fuel corrosion processes under waste disposal
       conditions. Journal of Nuclear Materials, 282(1), 1–31.
-    doi: "10.1016/S0022-3115(00)00392-5"
     url: ""
     pages: "1–31"
 
@@ -73,7 +73,6 @@ references:
       EURAD-2 (2025). Deliverable D8.1: SAREC initial state-of-the-art report.
       Work package 8, Release of safety relevant radionuclides from spent
       nuclear fuel under deep disposal conditions (SAREC).
-    doi: ""
     url: "https://www.ejp-eurad.eu/publications/eurad-2-d81-sarec-initial-sota"
     pages: ""
 

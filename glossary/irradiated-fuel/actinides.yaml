@@ -24,9 +24,16 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: solubility
-    relation: related-to
-
+  - {id: burnup, relation: depends-on}
+  - {id: dissolution, relation: related-to}
+  - {id: enrichment, relation: related-to}
+  - {id: fiap, relation: related-to}
+  - {id: instant-release-fraction, relation: related-to}
+  - {id: mixed-oxide-fuel, relation: related-to}
+  - {id: oxidation-reduction-and-redox-conditions, relation: related-to}
+  - {id: solubility, relation: related-to}
+  - {id: lanthanides, relation: see-also}
+  
 # 4. Formula and Units
 formula: ""
 formula_variables: []
@@ -41,7 +48,6 @@ references:
     citation: >-
       Evins, L.Z. et al. (2025). Radionuclide release from spent nuclear fuel in sealed glass
       ampoules.
-    doi: ""
     url: ""
     pages: ""
 

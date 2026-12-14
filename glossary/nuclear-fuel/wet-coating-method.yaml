@@ -14,16 +14,24 @@ definition: >-
   materials for modern nuclear fuels.
 
 description: >-
-  It is also described as a powder coating technique used to protect nuclear fuel additives (UN
-  spheres) in accident tolerant fuel compositions.
+  The wet coating method (WCM) is a wet chemical route for the preparation of doped UO2-based
+  model ceramic pellets, used as model materials for modern nuclear fuels. The method involves
+  the deposition of a thin layer of dopant precursor onto the surface of UO2 powder particles,
+  followed by drying and sintering to produce doped UO2 pellets with controlled microstructure
+  and properties. The WCM allows for precise control over the dopant distribution and concentration,
+  enabling the study of the effects of dopants on the performance of nuclear fuels. 
 
-notes: []
+notes: [ It is also described as a powder coating technique used to protect nuclear fuel additives (UN
+  spheres) in accident tolerant fuel compositions.]
 pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: doping
-    relation: related-to
+    - {id: sintering, relation: precedes}
+    - {id: pellet, relation: applied-to}
+    - {id: doping, relation: related-to}
+    - {id: adopt-fuel, relation: see-also}
+    - {id: coprecipitation, relation: see-also}
 
 # 4. Formula and Units
 formula: ""
@@ -39,15 +47,14 @@ references:
     citation: >-
       Costa, D.R. (2023). Development of Encapsulated UN-UO2 Accident Tolerant Fuel. KTH Royal
       Institute of Technology.
-    doi: ""
     url: ""
     pages: ""
+
   - id: kegler
     type: article
     citation: >-
       Kegler, P. et al. Chromium Doped UO2-Based Ceramics: Synthesis and Characterization of
       Model Materials for Modern Nuclear Fuels.
-    doi: ""
     url: ""
     pages: ""
 

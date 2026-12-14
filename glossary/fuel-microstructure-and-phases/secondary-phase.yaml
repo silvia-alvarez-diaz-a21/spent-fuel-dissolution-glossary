@@ -25,12 +25,14 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: grey-phase
-    relation: narrower
-  - id: precipitation
-    relation: related-to
-  - id: grain-boundary
-    relation: related-to
+  - {id: grey-phase, relation: narrower}
+  - {id: oxidation-reduction-and-redox-conditions, relation: depends-on}
+  - {id: solubility, relation: depends-on}
+  - {id: dissolution, relation: influences}
+  - {id: precipitation, relation: follows}
+  - {id: atomic-force-microscopy, relation: measured-by}
+  - {id: transmission-electron-microscopy, relation: measured-by}
+  - {id: pore-water, relation: related-to}
 
 # 4. Formula and Units
 formula: ""
@@ -47,7 +49,6 @@ references:
       EURAD-2 (2025). Deliverable D8.1: SAREC initial state-of-the-art report. Work package 8,
       Release of safety relevant radionuclides from spent nuclear fuel under deep disposal
       conditions (SAREC).
-    doi: ""
     url: "https://www.ejp-eurad.eu/publications/eurad-2-d81-sarec-initial-sota"
     pages: ""
 

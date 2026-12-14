@@ -1,0 +1,34 @@
+name: General suggestion
+description: Suggest an improvement to the glossary or its tools and documentation.
+title: "[Suggestion] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for suggestions that are not corrections to a specific glossary term.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Documentation
+        - PDF or Excel output
+        - Glossary organization
+        - Search and discoverability
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would you like to suggest?
+      description: Describe the proposed improvement.
+    validations:
+      required: true
+  - type: textarea
+    id: benefit
+    attributes:
+      label: Why would this help?
+      description: Optional context about who would benefit and how.
+    validations:
+      required: false

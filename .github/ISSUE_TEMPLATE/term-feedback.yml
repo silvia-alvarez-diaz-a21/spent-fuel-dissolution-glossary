@@ -1,0 +1,54 @@
+name: Suggest or correct a term
+description: Suggest a glossary term or propose a correction to an existing entry.
+title: "[Term feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to suggest a missing term or identify a problem with an existing entry. Include sources for factual or scientific claims where possible.
+  - type: dropdown
+    id: feedback_type
+    attributes:
+      label: Feedback type
+      options:
+        - Suggest a new term
+        - Correct an existing term
+        - Terminology, synonym, or related-term issue
+    validations:
+      required: true
+  - type: input
+    id: term_name
+    attributes:
+      label: Term or concept name
+      placeholder: For example, oxygen potential
+    validations:
+      required: true
+  - type: input
+    id: term_id
+    attributes:
+      label: Existing term ID, if applicable
+      placeholder: For example, oxygen-potential
+    validations:
+      required: false
+  - type: textarea
+    id: issue
+    attributes:
+      label: What should be added or corrected?
+      description: Explain the issue or describe the proposed term.
+      placeholder: Include the relevant field or wording if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_change
+    attributes:
+      label: Suggested wording or change
+      description: Optional proposed definition, synonym, relation, or other correction.
+    validations:
+      required: false
+  - type: textarea
+    id: sources
+    attributes:
+      label: Supporting sources
+      description: Add citations, DOI or URL, and page, section, or table where relevant.
+    validations:
+      required: false

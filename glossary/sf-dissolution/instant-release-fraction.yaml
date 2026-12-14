@@ -24,14 +24,24 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - id: fission-gas-release
-    relation: related-to
-  - id: grain-boundary
-    relation: related-to
-  - id: leaching
-    relation: related-to
-  - id: fiap
-    relation: related-to
+    - {id: burnup, relation: depends-on}
+    - {id: fission-gas-release, relation: depends-on}
+    - {id: fission-product-segregation, relation: depends-on}
+    - {id: fuel-cracking, relation: depends-on}
+    - {id: grain-boundary, relation: depends-on}
+    - {id: grain-boundary-inventory, relation: depends-on}
+    - {id: grain-edge-tunnel, relation: depends-on}
+    - {id: grey-phase, relation: depends-on}
+    - {id: high-burnup-structure, relation: depends-on}
+    - {id: open-porosity, relation: depends-on}
+    - {id: volatile-products, relation: depends-on}
+    - {id: performance-assessment, relation: input-of}
+    - {id: post-closure-safety-assessment, relation: input-of}
+    - {id: failed-fuel-container, relation: follows}
+    - {id: actinides, relation: related-to}
+    - {id: dissolution, relation: related-to}
+    - {id: leaching, relation: related-to}
+    - {id: fiap, relation: see-also}
 
 # 4. Formula and Units
 formula: ""
@@ -47,16 +57,15 @@ references:
     citation: >-
       Spent fuel radionuclide source-term model for assessing spent fuel performance in
       geological disposal. Part I: Assessment of the instant release fraction.
-    doi: ""
     url: ""
     pages: ""
+    
   - id: eurad2-d8.1
     type: report
     citation: >-
       EURAD-2 (2025). Deliverable D8.1: SAREC initial state-of-the-art report. Work package 8,
       Release of safety relevant radionuclides from spent nuclear fuel under deep disposal
       conditions (SAREC).
-    doi: ""
     url: "https://www.ejp-eurad.eu/publications/eurad-2-d81-sarec-initial-sota"
     pages: ""
 

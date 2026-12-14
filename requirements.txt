@@ -1,6 +1,13 @@
-pyyaml>=6
-jsonschema>=4.18
-pytest>=8
-flake8>=7
-reportlab>=4
-python-docx>=1.1
+# Python dependencies for the Spent Fuel Dissolution Glossary.
+# Version constraints set minimum versions; they do not lock exact versions.
+# From the project root, with the project's virtual environment activated in VS powershell terminal, install the dependencies:
+#   python -m pip install -r requirements.txt
+# To upgrade packages within these constraints run in VS powershell terminal with the venv active:
+#   python -m pip install --upgrade -r requirements.txt
+pyyaml>=6         # Read and write glossary YAML files
+jsonschema>=4.18  # Validate glossary terms and categories
+pytest>=8         # Run the automated tests
+flake8>=7         # Check Python style and lint errors
+reportlab>=4      # Generate PDF exports
+python-docx>=1.1  # Generate Word document exports
+openpyxl>=3.1  # Generate Excel glossary tables
