@@ -46,7 +46,7 @@ related_terms:
     relation: see-also
 
 # 4. Formula and Units
-formula: "F_{IAP,i}(t) = \\frac{C_i(t) \\, V(t)}{m_{i,0}}" # Formulas should be easily readable in plain text and in LaTeX. 
+formula: "F_{IAP,i}(t) = \\frac{C_i(t) \\, V(t)}{m_{i,0}}" # Formulas should be easily readable in plain text and in LaTeX.
 formula_variables:
   - {symbol: "C_i(t)", meaning: "concentration of nuclide i in solution at time t", unit: "mol/L"}
   - {symbol: "V(t)", meaning: "solution volume at time t", unit: "L"}
@@ -82,3 +82,14 @@ synonyms:
     type: exact
 translations:
   es: Fracción del inventario en la fase acuosa
+
+# 7. Link to the SNF database (optional)
+db_mapping:
+  - table: results_fiap_v2
+    field: fiap_am241
+    excel_header: ""
+    note: "one column per nuclide (fiap_<element><mass>); rows keyed by experiment, cumulative_time_d and replicate"
+  - table: nuclear_fuel_data_v2
+    field: results_fiap_summary
+    excel_header: ""
+    note: summary text of the FIAP results of the experiment

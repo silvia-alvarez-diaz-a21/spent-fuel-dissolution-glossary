@@ -1,7 +1,7 @@
 # TERM TEMPLATE
 # Copy into the appropriate glossary category folder and rename it to <id>.yaml (e.g.
 # glossary/sf-dissolution/fiap.yaml).
-# Required fields: id, term, category, definition. Leave optional fields empty or remove them if not applicable. 
+# Required fields: id, term, category, definition. Leave optional fields empty or remove them if not applicable.
 # Use clear, concise and scientifically accurate English.
 # Complete example: templates/term.example.yaml
 
@@ -40,6 +40,7 @@ references: []
 # each item:
 #   - type: ""        # article, report, book, standard, thesis, website, database, glossary, training-course, other
 #     citation: ""    # full bibliographic reference (authors, year, title, journal/publisher, volume, pages)
+#     doi: ""         # e.g. 10.1016/S0022-3115(00)00392-5
 #     url: ""
 #     pages: ""       # relevant pages, sections or figures
 
@@ -52,3 +53,7 @@ updated: ""           # YYYY-MM-DD, change it on every edit
 synonyms: []          # each item: {label: "", type: exact}; types: exact, abbreviation, spelling-variant, deprecated, narrower-usage, broader-usage
 translations: {}      # language-code to translated term, e.g. {es: "término traducido"}
 
+
+# 7. Link to the SNF database (optional)
+db_mapping: []        # each item: {table: "", field: "", excel_header: "", note: ""} (snf-db-app backend/schema_v2.json)
+allowed_values: []    # controlled values, each item: {value: "", definition: ""}

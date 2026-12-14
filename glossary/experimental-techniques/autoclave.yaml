@@ -27,7 +27,7 @@ related_terms:
     - {id: dissolution, relation: applied-to}
     - {id: leaching, relation: applied-to}
     - {id: hot-cell, relation: related-to}
-    - {id: oxidation-reduction-and-redox-conditions, relation: related-to}
+    - {id: redox, relation: related-to}
     - {id: young-cement-water, relation: related-to}
     - {id: single-pass-flow-through, relation: see-also}
 

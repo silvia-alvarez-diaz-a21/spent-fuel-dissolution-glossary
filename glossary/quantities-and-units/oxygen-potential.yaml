@@ -39,7 +39,7 @@ related_terms:
   - {id: grey-phase, relation: influences}
   - {id: sintering, relation: influences}
   - {id: defect-chemistry, relation: related-to}
-  - {id: oxidation-reduction-and-redox-conditions, relation: related-to}
+  - {id: redox, relation: related-to}
 
 # 4. Formula and Units
 formula: "ΔG = ΔH - TΔS"

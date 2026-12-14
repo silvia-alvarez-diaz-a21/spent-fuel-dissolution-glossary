@@ -26,7 +26,7 @@ pitfalls: []
 # 3. Related Terms
 related_terms:
   - {id: grey-phase, relation: narrower}
-  - {id: oxidation-reduction-and-redox-conditions, relation: depends-on}
+  - {id: redox, relation: depends-on}
   - {id: solubility, relation: depends-on}
   - {id: dissolution, relation: influences}
   - {id: precipitation, relation: follows}

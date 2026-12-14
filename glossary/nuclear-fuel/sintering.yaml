@@ -29,7 +29,7 @@ pitfalls:
 # 3. Related Terms
 related_terms:
   - {id: oxygen-potential, relation: depends-on}
-  - {id: adopt-fuel, relation: influences}
+  - {id: adopt, relation: influences}
   - {id: closed-porosity, relation: influences}
   - {id: grain, relation: influences}
   - {id: open-porosity, relation: influences}
@@ -37,7 +37,7 @@ related_terms:
   - {id: coprecipitation, relation: follows}
   - {id: doping, relation: follows}
   - {id: wet-coating-method, relation: follows}
-  - {id: mixed-oxide-fuel, relation: related-to}
+  - {id: mox-fuel, relation: related-to}
 
 # 4. Formula and Units
 formula: ""

@@ -29,8 +29,8 @@ related_terms:
   - {id: enrichment, relation: related-to}
   - {id: fiap, relation: related-to}
   - {id: instant-release-fraction, relation: related-to}
-  - {id: mixed-oxide-fuel, relation: related-to}
-  - {id: oxidation-reduction-and-redox-conditions, relation: related-to}
+  - {id: mox-fuel, relation: related-to}
+  - {id: redox, relation: related-to}
   - {id: solubility, relation: related-to}
   - {id: lanthanides, relation: see-also}
   

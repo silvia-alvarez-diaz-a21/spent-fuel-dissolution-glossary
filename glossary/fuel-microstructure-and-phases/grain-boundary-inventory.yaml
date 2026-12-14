@@ -30,7 +30,7 @@ related_terms:
   - {id: fission-gas-release, relation: influences}
   - {id: sintering, relation: result-of}
   - {id: electron-backscatter-diffraction, relation: measured-by}
-  - {id: adopt-fuel, relation: related-to}
+  - {id: adopt, relation: related-to}
   - {id: grain-boundary, relation: related-to}
   - {id: high-burnup-structure, relation: related-to}
 

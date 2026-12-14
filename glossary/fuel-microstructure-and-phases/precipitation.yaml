@@ -25,7 +25,7 @@ pitfalls: []
 # 3. Related Terms
 related_terms:
   - {id: coprecipitation, relation: narrower}
-  - {id: oxidation-reduction-and-redox-conditions, relation: depends-on}
+  - {id: redox, relation: depends-on}
   - {id: solubility, relation: depends-on}
   - {id: epsilon-particles, relation: influences}
   - {id: grey-phase, relation: influences}

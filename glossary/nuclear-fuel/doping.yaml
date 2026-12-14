@@ -33,7 +33,7 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-  - {id: adopt-fuel, relation: influences}
+  - {id: adopt, relation: influences}
   - {id: dissolution, relation: influences}
   - {id: grain, relation: influences}
   - {id: oxygen-potential, relation: influences}

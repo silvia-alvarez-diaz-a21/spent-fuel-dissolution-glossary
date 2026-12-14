@@ -36,7 +36,7 @@ pitfalls:
 
 # 3. Related Terms
 related_terms:
-    - {id: oxidation-reduction-and-redox-conditions, relation: depends-on}
+    - {id: redox, relation: depends-on}
     - {id: pore-water, relation: depends-on}
     - {id: solubility, relation: depends-on}
     - {id: fiap, relation: influences}

@@ -37,7 +37,7 @@ related_terms:
   - {id: actinides, relation: related-to}
   - {id: burnup, relation: related-to}
   - {id: pellet, relation: related-to}
-  - {id: mixed-oxide-fuel, relation: see-also}
+  - {id: mox-fuel, relation: see-also}
 
 # 4. Formula and Units
 formula: ""

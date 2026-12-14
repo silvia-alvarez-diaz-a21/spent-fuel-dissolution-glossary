@@ -32,7 +32,7 @@ related_terms:
     - {id: instant-release-fraction, relation: influences}
     - {id: grain-boundary-phase-nucleation, relation: follows}
     - {id: open-porosity, relation: related-to}
-    - {id: v-shaped-grain-boundaries, relation: related-to}
+    - {id: v-shaped-grain-boundary, relation: related-to}
 
 # 4. Formula and Units
 formula: ""

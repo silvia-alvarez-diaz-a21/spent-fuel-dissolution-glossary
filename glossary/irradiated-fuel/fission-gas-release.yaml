@@ -25,7 +25,7 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-    - {id: adopt-fuel, relation: depends-on}
+    - {id: adopt, relation: depends-on}
     - {id: bulk-diffusivity, relation: depends-on}
     - {id: burnup, relation: depends-on}
     - {id: fuel-cracking, relation: depends-on}

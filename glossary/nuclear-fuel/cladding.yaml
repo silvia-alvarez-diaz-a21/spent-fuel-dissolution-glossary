@@ -29,7 +29,7 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-    - {id: rod, relation: part-of}
+    - {id: fuel-rod, relation: part-of}
     - {id: post-irradiation-examination, relation: measured-by}
     - {id: accident-tolerant-fuel, relation: related-to}
     - {id: pellet, relation: related-to}

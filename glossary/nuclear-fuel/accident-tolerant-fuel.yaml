@@ -25,7 +25,7 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-    - {id: adopt-fuel, relation: narrower}
+    - {id: adopt, relation: narrower}
     - {id: cladding, relation: related-to}
     - {id: doping, relation: related-to}
     - {id: pellet, relation: related-to}

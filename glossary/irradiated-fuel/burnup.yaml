@@ -45,8 +45,8 @@ related_terms:
     - {id: post-irradiation-examination, relation: measured-by}
     - {id: enrichment, relation: related-to}
     - {id: linear-heat-generation-rate, relation: related-to}
-    - {id: mixed-oxide-fuel, relation: related-to}
-    - {id: rod, relation: related-to}
+    - {id: mox-fuel, relation: related-to}
+    - {id: fuel-rod, relation: related-to}
 
 # 4. Formula and Units
 formula: ""

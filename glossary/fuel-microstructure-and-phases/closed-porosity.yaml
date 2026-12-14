@@ -26,7 +26,7 @@ related_terms:
   - {id: sintering, relation: result-of}
   - {id: open-porosity, relation: opposite-of}
   - {id: fission-gas-release, relation: related-to}
-  - {id: high-burnup-structure, relation: related-to}
+  - {id: high-burnup-structure, relation: part-of}
   
 # 4. Formula and Units
 formula: ""

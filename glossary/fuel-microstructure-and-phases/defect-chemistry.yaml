@@ -33,7 +33,7 @@ related_terms:
     - {id: burnup, relation: related-to}
     - {id: doping, relation: related-to}
     - {id: lanthanides, relation: related-to}
-    - {id: oxidation-reduction-and-redox-conditions, relation: related-to}
+    - {id: redox, relation: related-to}
     - {id: oxygen-potential, relation: related-to}
 
 # 4. Formula and Units

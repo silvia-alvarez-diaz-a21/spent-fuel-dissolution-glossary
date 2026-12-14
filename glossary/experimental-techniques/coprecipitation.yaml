@@ -30,7 +30,7 @@ pitfalls: []
 related_terms:
     - {id: precipitation, relation: broader}
     - {id: sintering, relation: precedes}
-    - {id: adopt-fuel, relation: applied-to}
+    - {id: adopt, relation: applied-to}
     - {id: doping, relation: applied-to}
     - {id: wet-coating-method, relation: see-also}
 

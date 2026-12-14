@@ -34,7 +34,7 @@ related_terms:
     - {id: young-cement-water, relation: narrower}
     - {id: dissolution, relation: influences}
     - {id: solubility, relation: influences}
-    - {id: oxidation-reduction-and-redox-conditions, relation: influences}
+    - {id: redox, relation: influences}
     - {id: failed-fuel-container, relation: related-to}
 
 # 4. Formula and Units

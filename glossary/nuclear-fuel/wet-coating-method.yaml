@@ -30,7 +30,7 @@ related_terms:
     - {id: sintering, relation: precedes}
     - {id: pellet, relation: applied-to}
     - {id: doping, relation: related-to}
-    - {id: adopt-fuel, relation: see-also}
+    - {id: adopt, relation: see-also}
     - {id: coprecipitation, relation: see-also}
 
 # 4. Formula and Units

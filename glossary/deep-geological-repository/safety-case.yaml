@@ -28,7 +28,7 @@ pitfalls: []
 related_terms:
     - {id: performance-assessment, relation: has-part}
     - {id: post-closure-safety-assessment, relation: has-part}
-    - {id: multiple-barrier-system, relation: depends-on}
+    - {id: multi-barrier-system, relation: depends-on}
     - {id: engineered-barrier-system, relation: depends-on}
     - {id: final-disposal, relation: related-to}
 

@@ -22,7 +22,7 @@ pitfalls: []
 
 # 3. Related Terms
 related_terms:
-    - {id: v-shaped-grain-boundaries, relation: narrower}
+    - {id: v-shaped-grain-boundary, relation: narrower}
     - {id: grain-edge-tunnel, relation: has-part}
     - {id: dissolution, relation: influences}
     - {id: fission-gas-release, relation: influences}

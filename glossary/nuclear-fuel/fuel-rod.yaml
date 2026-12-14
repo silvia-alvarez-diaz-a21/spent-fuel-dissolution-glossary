@@ -28,6 +28,8 @@ related_terms:
   - {id: nuclear-fuel, relation: broader}
   - {id: fuel-assembly, relation: part-of}
   - {id: cladding, relation: has-part}
+  - {id: pellet, relation: has-part}
+  - {id: plenum, relation: has-part}
 
 # 4. Formula and Units
 formula: ""
