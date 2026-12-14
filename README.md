@@ -26,8 +26,8 @@ Created and maintained by **[Amphos 21](https://amphos21.com/)** as a partner of
 
 ## 2. Content
 
-How to write and review terms: docs/WRITING_GUIDE.md.
-Candidate terms not written yet, with working notes and sources: docs/TERM_BACKLOG.md.
+How to write and review terms: [docs/WRITING_GUIDE.md](docs/WRITING_GUIDE.md).
+Candidate terms not written yet, with working notes and sources: [docs/TERM_BACKLOG.md](docs/TERM_BACKLOG.md).
 
 Glossary organization and repository structure
 
@@ -61,7 +61,6 @@ spent-fuel-dissolution-glossary/
 │
 ├── docs/                                  Project documentation and source workbook
 │   ├── Glossary_merged.xlsx               Merged source glossary workbook
-│   ├── README.md                          Project overview and repository documentation
 │   ├── TERM_BACKLOG.md                    Candidate terms and working notes
 │   └── WRITING_GUIDE.md                   Guidance for writing and reviewing terms
 │
@@ -77,13 +76,21 @@ spent-fuel-dissolution-glossary/
 │       └── term-id.yaml                   Individual glossary terms
 │
 ├── glossary_tools/                        Python tools for checking and exporting the glossary
-│   ├── check_terms.py                     Check term and category YAML files
-│   ├── glossary_table.py                  Create an Excel table grouped by category
-│   └── pdf.py                             Export the glossary as a PDF
+│   ├── __main__.py                        Command line: validate, build, pdf, word, excel, html, new
+│   ├── core.py                            Load, validate and compile the glossary (JSON, SKOS)
+│   ├── check_terms.py                     Quick standalone check of YAML syntax and schema
+│   ├── pdf.py                             Export the glossary as a PDF
+│   ├── word.py                            Export the glossary as a Word document
+│   ├── excel.py                           Export the glossary as an Excel workbook
+│   ├── html.py, page.html                 Export the glossary as one linked HTML file
+│
+├── tests/                                 pytest suite of the tools
 │
 ├── schema/                                JSON Schemas for categories and terms
 │   ├── category.schema.json
 │   └── term.schema.json
+│
+├── README.md                              Project overview (this file)
 │
 ├── templates/                             Templates for new glossary entries
 │   ├── _category.yaml
@@ -97,9 +104,9 @@ spent-fuel-dissolution-glossary/
     └── site.css
 ```
 
-This diagram lists the project folders and files shown in the VS Code Explorer. Configuration items hidden by the workspace include `.flake8`, `.gitignore`, `.gitlab-ci.yml`, `requirements.txt`, `.vscode/`, and `.github/`. The local `.git/` repository data, `glossary_tools/.venv/` virtual environment, and Git-ignored `dist/` output are also omitted.
+This diagram lists the project folders and files shown in the VS Code Explorer. Configuration items hidden by the workspace include `.flake8`, `.gitignore`, `.gitlab-ci.yml`, `requirements.txt`, `.vscode/`, and `.github/`. The local `.git/` repository data, `.venv/` virtual environment, and Git-ignored `dist/` output are also omitted.
 
-To find a hidden item, press **Ctrl+P** and enter its path (for example, `.vscode/settings.json` or `glossary_tools/.venv/Scripts/python.exe`), or run `Get-ChildItem -Force` in PowerShell. To show workspace-hidden items in the Explorer, change `files.exclude` in `.vscode/settings.json`; Git-ignored folders can be shown by setting `explorer.excludeGitIgnore` to `false`.
+To find a hidden item, press **Ctrl+P** and enter its path (for example, `.vscode/settings.json` or `.venv/Scripts/python.exe`), or run `Get-ChildItem -Force` in PowerShell. To show workspace-hidden items in the Explorer, change `files.exclude` in `.vscode/settings.json`; Git-ignored folders can be shown by setting `explorer.excludeGitIgnore` to `false`.
 
 Each category folder contains a `_category.yaml` file describing the category and individual YAML files representing its glossary terms. Each term file is named after its unique identifier (`id/`) and follows the structure defined in `templates/term.yaml`.
 
@@ -107,7 +114,7 @@ The repository therefore separates glossary content, templates, validation rules
 
 ## 5. What a term contains
 
-Each glossary entry follows the standardized structure defined in `templates/term.yaml`. The template is divided into six sections:
+Each glossary entry follows the standardized structure defined in `templates/term.yaml`. The template is divided into seven sections:
 
 | Section                                  | Main fields                                                                                                                | Purpose                                                                         |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
@@ -117,53 +124,81 @@ Each glossary entry follows the standardized structure defined in `templates/ter
 | **4. Formula and units**           | `formula`; `formula_variables` (`symbol`, `meaning`, optional `unit`); `units` (`si`, `db`, `other`)     | Record equations, define their variables, and specify units.                    |
 | **5. References and contributors** | `references` (`type`, `citation`, optional `url`, `pages`); `authors`, `reviewers`, `created`, `updated` | Provide sources, attribution, and review dates.                                 |
 | **6. Other names**                 | `synonyms` (`label`, `type`, optional `lang`, `note`); `translations`                                          | Record alternative labels and translations for search and use across languages. |
+| **7. Link to the SNF database**    | `db_mapping` (`table`, `field`, `excel_header`, `note`); `allowed_values`                                       | Link each database column of snf-db-app to its definition and back.             |
 
 The required fields are `id`, `term`, `category`, and `definition`. Other fields may be empty or omitted when they are not applicable. Each term's `id` should match its YAML filename.
 
 ## 6. Running the tools
 
-Run commands from the repository root in PowerShell. The commands below are separated by task; copy the command from the matching block.
+Run commands from the repository root in PowerShell.
 
 ### 6.1 One-time setup
 
-Create the virtual environment only once; if `glossary_tools\.venv` already exists, skip the first command. Repeat the dependency install if `requirements.txt` changes.
+Create the virtual environment once; repeat the install when `requirements.txt` changes.
 
 ```powershell
-py -3 -m venv .\glossary_tools\.venv
-.\glossary_tools\.venv\Scripts\python.exe -m pip install -r requirements.txt
+py -3 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-The install command either installs missing packages or reports that they are already satisfied.
-
-### 6.2 Check glossary files
-
-Checks term and category YAML syntax and structure against their schemas. Errors include the file and field.
+### 6.2 Commands
 
 ```powershell
-.\glossary_tools\.venv\Scripts\python.exe .\glossary_tools\check_terms.py
+.venv\Scripts\python -m glossary_tools new sf-dissolution leachant   # new term from the template
+.venv\Scripts\python -m glossary_tools validate                      # check everything
+.venv\Scripts\python -m glossary_tools build                         # compile to dist/ (JSON for APIs, SKOS)
+.venv\Scripts\python -m glossary_tools pdf                           # dist/glossary.pdf
+.venv\Scripts\python -m glossary_tools word                          # dist/glossary.docx
+.venv\Scripts\python -m glossary_tools excel                         # dist/glossary.xlsx
+.venv\Scripts\python -m glossary_tools html                          # dist/glossary.html
+.venv\Scripts\python -m pytest                                       # tests of the tools
 ```
 
-### 6.3 Create the Excel table
+Every export accepts `--out <file>` and `--approved-only` (leaves out draft, review and deprecated terms), and
+refuses to run while `validate` reports errors. `dist/` is not versioned.
 
-Creates and opens an Excel table of glossary terms grouped by category. The workbook opens from the system temporary folder; it is not saved in the repository.
+- **Excel**: an *Overview* sheet (counts and categories, each linking to its block), a *Glossary* sheet with the
+  terms grouped by category (term, definition, related terms, units, sources; ready to print), a filterable
+  *Terms* table with every main field, a *Relations* sheet where both terms link to their entry, and a
+  *References* sheet with clickable DOI or URL.
+- **HTML**: one self-contained file (no external scripts, styles or fonts) that can be e-mailed or opened from
+  disk: one page per term (`#/term/<id>`), its related terms as an expandable tree, the terms that point to it
+  ("Referenced by"), the category tree and a search box. Every link jumps to that entry and Back returns.
+- **PDF**: cover, contents by category and one entry per term. `glossary_tools/pdf.py` can also run on its own
+  (`python glossary_tools/pdf.py [glossary folder] [--out file.pdf]`); without `--out` it opens the PDF from
+  the temporary folder.
 
-```powershell
-.\glossary_tools\.venv\Scripts\python.exe .\glossary_tools\glossary_table.py .\glossary
-```
+`validate` checks each file against the JSON Schema, and also:
 
-### 6.4 Create the PDF
+- `id` equals the file name, `category` equals the folder;
+- ids are unique, and every folder has a `_category.yaml`;
+- related terms point to existing terms (a warning while those terms are not written yet), and
+  broader/narrower and part-of/has-part pairs are listed on both sides (warning);
+- references used in `typical_range` and `examples` exist in the term;
+- approved and deprecated terms follow their rules, and dates and ranges are coherent;
+- labels and synonyms shared by two terms are reported;
+- every `db_mapping` table and field exists in the SNF database. This reads
+  `../spent_nuclear_fuel_db/snf-db-app/backend/schema_v2.json` when it is next to this repository; another
+  path can be given with `--db-schema`, and an empty value skips the check.
 
-Generates a PDF glossary at `docs/glossary.pdf`. Any file warnings are printed below the summary.
+`python glossary_tools/check_terms.py` is a quicker check of YAML syntax (including duplicate keys) and schema
+only.
 
-```powershell
-.\glossary_tools\.venv\Scripts\python.exe .\glossary_tools\pdf.py .\glossary --out .\docs\glossary.pdf
-```
+### 6.3 Using it from an API
 
-To save a separate copy on your Windows Desktop, use this command. Windows resolves each user's configured Desktop path, including OneDrive-redirected Desktops:
+`build` writes `dist/`, which can be served as static files or loaded by a web service:
 
-```powershell
-& .\glossary_tools\.venv\Scripts\python.exe .\glossary_tools\pdf.py .\glossary --out (Join-Path ([Environment]::GetFolderPath([Environment+SpecialFolder]::Desktop)) 'glossary.pdf')
-```
+| File | Content | Typical endpoint |
+|---|---|---|
+| `glossary.json` | all terms + category tree | `GET /glossary` |
+| `categories.json` | category tree with the ids of its terms | `GET /categories` |
+| `terms/<id>.json` | one term | `GET /terms/{id}` |
+| `index_labels.json` | lower-case label, abbreviation or synonym → term ids | `GET /lookup?label=fiap` |
+| `index_db_fields.json` | `table.field` → term ids | `GET /db-fields/{table}.{field}` |
+| `glossary.skos.jsonld` | the glossary as a SKOS thesaurus (W3C standard, JSON-LD) | linked data |
+
+The term `id` is the stable key: it never changes once a term is approved (deprecate it and use
+`replaced_by` instead).
 
 ## 7. Public glossary website
 
@@ -175,7 +210,7 @@ To preview it locally in VS Code:
 2. Build the page from the repository root:
 
 ```powershell
-& .\glossary_tools\.venv\Scripts\python.exe .\website\build_site.py --out .\dist\site
+.venv\Scripts\python website\build_site.py --out dist\site
 ```
 
 3. Open `dist/site/index.html` in VS Code and click **Show Preview** in the editor title bar. The preview is local to your computer.

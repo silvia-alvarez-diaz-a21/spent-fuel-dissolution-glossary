@@ -1,4 +1,4 @@
-"""python -m glossary_tools validate | build | pdf | word | new <category> <id>"""
+"""python -m glossary_tools validate | build | pdf | word | excel | html | new <category> <id>"""
 
 import argparse
 import sys
@@ -59,6 +59,30 @@ def cmd_word(args) -> int:
     return 0
 
 
+def _export(args, label: str, module: str, func: str) -> int:
+    """Validate, then render with glossary_tools.<module>.<func>(g, out, include_drafts)."""
+    import importlib
+
+    g = validate(Path(args.glossary), Path(args.db_schema) if args.db_schema else None)
+    if g.errors:
+        for issue in g.errors:
+            print(issue)
+        print(f"\nno {label}: {len(g.errors)} error(s); run 'validate' for details")
+        return 1
+    render = getattr(importlib.import_module(f".{module}", __package__), func)
+    path = render(g, Path(args.out), include_drafts=not args.approved_only)
+    print(f"{label} -> {path}")
+    return 0
+
+
+def cmd_excel(args) -> int:
+    return _export(args, "Excel", "excel", "build_excel")
+
+
+def cmd_html(args) -> int:
+    return _export(args, "HTML", "html", "build_html")
+
+
 def cmd_new(args) -> int:
     folder = Path(args.glossary) / args.category
     if not (folder / "_category.yaml").exists():
@@ -99,6 +123,14 @@ def main(argv=None) -> int:
     w.add_argument("--out", default=str(ROOT / "dist" / "glossary.docx"))
     w.add_argument("--approved-only", action="store_true", help="leave out draft, review and deprecated terms")
     w.set_defaults(func=cmd_word)
+    x = sub.add_parser("excel", help="render the glossary as an Excel workbook (dist/glossary.xlsx)")
+    x.add_argument("--out", default=str(ROOT / "dist" / "glossary.xlsx"))
+    x.add_argument("--approved-only", action="store_true", help="leave out draft, review and deprecated terms")
+    x.set_defaults(func=cmd_excel)
+    h = sub.add_parser("html", help="single-file HTML of linked entries (dist/glossary.html)")
+    h.add_argument("--out", default=str(ROOT / "dist" / "glossary.html"))
+    h.add_argument("--approved-only", action="store_true", help="leave out draft, review and deprecated terms")
+    h.set_defaults(func=cmd_html)
     n = sub.add_parser("new", help="create a term file from the template")
     n.add_argument("category", help="folder path, e.g. sf-dissolution")
     n.add_argument("id", help="term id, e.g. fiap")

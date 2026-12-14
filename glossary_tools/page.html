@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{--bg:#fff;--fg:#1d2329;--muted:#5b6670;--line:#dde3e8;--accent:#1f4e79;--soft:#eef3f8;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--bg:#14181c;--fg:#e4e8ec;--muted:#9aa5af;--line:#2c343b;
+--accent:#7fb2e5;--soft:#1d252d;--warn:#e0b050}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line)}
+header h1{font-size:18px;margin:0}header small{color:var(--muted)}
+#search{margin-left:auto;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);
+color:var(--fg);min-width:220px;font:inherit}
+.layout{display:grid;grid-template-columns:280px 1fr;min-height:calc(100vh - 60px)}
+nav{border-right:1px solid var(--line);padding:12px 8px 40px 16px;overflow:auto;max-height:calc(100vh - 60px);
+position:sticky;top:0}
+nav ul{list-style:none;margin:0;padding-left:14px}nav>ul{padding-left:0}
+nav li{margin:2px 0}nav .cat{font-weight:600;color:var(--fg);margin-top:8px;display:block}
+nav a.cur{font-weight:700}
+main{padding:20px 32px 60px;max-width:900px}
+h2{margin:0 0 4px;font-size:26px}h3{margin:28px 0 8px;font-size:16px;color:var(--accent)}
+.meta{color:var(--muted);font-size:13px}
+.badge{display:inline-block;padding:0 8px;border-radius:10px;background:var(--soft);font-size:12px;margin-right:4px}
+.status-deprecated{color:var(--warn)}
+.def{font-size:17px;margin:14px 0}
+.tree,.tree ul{list-style:none;margin:0;padding-left:18px}.tree{padding-left:0}
+.tree li{margin:3px 0}.rel{color:var(--muted);font-size:12px;margin-right:6px}
+.tog{cursor:pointer;border:0;background:none;color:var(--muted);width:18px;padding:0;font:inherit}
+.cycle{color:var(--muted);font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:4px 8px;
+text-align:left;vertical-align:top}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:8px}
+@media (max-width:760px){.layout{grid-template-columns:1fr}nav{position:static;max-height:none;
+border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}
+</style>
+</head>
+<body>
+<header><h1><a href="#/" id="home"></a></h1><small id="sub"></small>
+<input id="search" type="search" placeholder="Search terms, synonyms…" aria-label="Search"></header>
+<div class="layout"><nav id="nav" aria-label="Categories"></nav><main id="main"></main></div>
+<script type="application/json" id="glossary-data">__DATA__</script>
+<script>
+"use strict";
+var D = JSON.parse(document.getElementById("glossary-data").textContent);
+var T = D.terms;
+
+function el(tag, attrs, kids) {
+  var n = document.createElement(tag);
+  for (var k in attrs || {}) { if (k === "text") n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]); }
+  (kids || []).forEach(function (c) { if (c != null) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+  return n;
+}
+function link(id) {
+  var t = T[id];
+  return el("a", {href: "#/term/" + encodeURIComponent(id), text: t ? t.term : id, "data-id": id});
+}
+function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : null; }
+function catName(path) {
+  var found = null;
+  (function walk(ns) { ns.forEach(function (n) { if (n.path === path) found = n.name; walk(n.children); }); })(D.categories);
+  return found || path;
+}
+
+function navTree() {
+  function walk(nodes) {
+    return el("ul", {}, nodes.map(function (n) {
+      return el("li", {}, [el("a", {class: "cat", href: "#/category/" + encodeURIComponent(n.path), text: n.name}),
+        el("ul", {}, n.terms.map(function (id) { return el("li", {}, [link(id)]); })),
+        n.children.length ? walk(n.children) : null]);
+    }));
+  }
+  var nav = document.getElementById("nav");
+  nav.textContent = "";
+  nav.appendChild(walk(D.categories));
+}
+
+// expandable tree of relations: children are loaded when opened, a term already on the path is a cycle
+function relTree(id, path, depth) {
+  var t = T[id];
+  return el("ul", {class: "tree"}, (t.related_terms || []).map(function (r) {
+    var li = el("li", {}, []);
+    var onPath = path.indexOf(r.id) >= 0;
+    var kids = !onPath && (T[r.id].related_terms || []).length > 0;
+    var btn = el("button", {class: "tog", "aria-expanded": "false", text: kids ? "▸" : "·"});
+    li.appendChild(btn);
+    li.appendChild(el("span", {class: "rel", text: r.relation || "related-to"}));
+    li.appendChild(link(r.id));
+    if (onPath) li.appendChild(el("span", {class: "cycle", text: " ↺ already above"}));
+    var sub = null;
+    function open(yes) {
+      if (yes && !sub) { sub = relTree(r.id, path.concat(r.id), depth + 1); li.appendChild(sub); }
+      if (sub) sub.hidden = !yes;
+      btn.textContent = kids ? (yes ? "▾" : "▸") : "·";
+      btn.setAttribute("aria-expanded", String(yes));
+    }
+    if (kids) { btn.onclick = function () { open(btn.getAttribute("aria-expanded") !== "true"); }; if (depth < 1) open(true); }
+    return li;
+  }));
+}
+
+function section(title, body) { return body ? [el("h3", {text: title}), body] : []; }
+function list(items, fn) { return items && items.length ? el("ul", {}, items.map(function (x) { return el("li", {}, [fn(x)]); })) : null; }
+
+function termPage(id) {
+  var t = T[id];
+  if (!t) return notFound(id);
+  var out = [el("div", {class: "crumbs"}, [el("a", {href: "#/category/" + encodeURIComponent(t.category), text: catName(t.category)})]),
+    el("h2", {text: t.term + (t.abbreviation ? " (" + t.abbreviation + ")" : "")}),
+    el("div", {class: "meta"}, [el("span", {class: "badge status-" + (t.status || ""), text: t.status || "draft"})]
+      .concat((t.tags || []).map(function (x) { return el("span", {class: "badge", text: x}); }))),
+    el("p", {class: "def", text: t.definition})];
+  if (t.replaced_by && T[t.replaced_by]) out.push(el("p", {class: "status-deprecated"}, ["Deprecated: use ", link(t.replaced_by), "."]));
+  if (t.description) out.push(el("p", {text: t.description}));
+  out = out.concat(section("Related terms (tree)", (t.related_terms || []).length ? relTree(id, [id], 0) : null));
+  var inc = D.incoming[id] || [];
+  out = out.concat(section("Referenced by", list(inc, function (r) { return el("span", {}, [el("span", {class: "rel", text: r.relation}), link(r.id)]); })));
+  out = out.concat(section("Notes", list(t.notes, String)));
+  out = out.concat(section("Pitfalls", list(t.pitfalls, String)));
+  if (t.formula) out = out.concat(section("Formula", el("p", {}, [el("code", {text: t.formula})])));
+  out = out.concat(section("Variables", list(t.formula_variables, function (v) { return [v.symbol, v.meaning, v.unit].filter(Boolean).join(" — "); })));
+  var u = t.units || {};
+  var units = [u.si && "SI: " + u.si, u.db && "Database: " + u.db].concat(u.other || []).filter(Boolean);
+  out = out.concat(section("Units", list(units, String)));
+  var rg = t.typical_range;
+  if (rg) out = out.concat(section("Typical range", el("p", {text: [rg.min, "–", rg.max, rg.unit, rg.note || rg.context].filter(function (x) { return x != null && x !== ""; }).join(" ")})));
+  out = out.concat(section("Synonyms", list(t.synonyms, function (s) { return s.label + (s.type ? " (" + s.type + ")" : ""); })));
+  var tr = Object.keys(t.translations || {}).filter(function (k) { return t.translations[k]; });
+  out = out.concat(section("Translations", list(tr, function (k) { return k + ": " + t.translations[k]; })));
+  if ((t.db_mapping || []).length) out = out.concat(section("SNF database", el("table", {}, [el("tr", {}, [el("th", {text: "Table"}), el("th", {text: "Field"}), el("th", {text: "Excel header"})])]
+    .concat(t.db_mapping.map(function (m) { return el("tr", {}, [el("td", {text: m.table || ""}), el("td", {text: m.field || ""}), el("td", {text: m.excel_header || ""})]); })))));
+  out = out.concat(section("References", list(t.references, function (r) {
+    var href = safeUrl(r.url) || (r.doi ? "https://doi.org/" + r.doi : null);
+    return el("span", {}, [r.citation || r.id || "", href ? " " : null, href ? el("a", {href: href, target: "_blank", rel: "noopener", text: "link"}) : null]);
+  })));
+  out = out.concat(section("Standards", list(t.standards, function (s) { return typeof s === "string" ? s : [s.code, s.title].filter(Boolean).join(" — "); })));
+  var who = [t.authors && t.authors.length && "Authors: " + t.authors.join(", "), t.reviewers && t.reviewers.length && "Reviewers: " + t.reviewers.join(", "),
+    t.updated && "Updated " + t.updated].filter(Boolean).join(" · ");
+  if (who) out.push(el("p", {class: "meta", text: who}));
+  return out;
+}
+
+function categoryPage(path) {
+  var node = null;
+  (function walk(ns) { ns.forEach(function (n) { if (n.path === path) node = n; walk(n.children); }); })(D.categories);
+  if (!node) return notFound(path);
+  return [el("h2", {text: node.name}), el("p", {text: node.description}),
+    el("h3", {text: "Terms"}), list(node.terms, function (id) { return el("span", {}, [link(id), " — " + T[id].definition]); }) || el("p", {class: "meta", text: "No terms yet."})]
+    .concat(section("Sub-categories", list(node.children, function (c) { return el("a", {href: "#/category/" + encodeURIComponent(c.path), text: c.name}); })));
+}
+
+function homePage() {
+  var ids = Object.keys(T);
+  return [el("h2", {text: D.title}), el("p", {class: "meta", text: ids.length + " terms · generated " + D.generated}),
+    el("p", {text: "Pick a category or a term on the left, or search. Every related term is a link to its own page; the tree under each entry can be unfolded to follow the chain of references."})]
+    .concat(D.categories.map(function (c) { return el("p", {}, [el("a", {href: "#/category/" + encodeURIComponent(c.path), text: c.name}), " — " + c.terms.length + " terms"]); }));
+}
+
+function searchPage(q) {
+  var k = q.toLowerCase();
+  var hits = Object.keys(T).filter(function (id) {
+    var t = T[id];
+    return [t.id, t.term, t.abbreviation, t.definition].concat((t.synonyms || []).map(function (s) { return s.label; }))
+      .some(function (x) { return x && String(x).toLowerCase().indexOf(k) >= 0; });
+  });
+  return [el("h2", {text: "Search: " + q}), list(hits, function (id) { return el("span", {}, [link(id), " — " + T[id].definition]); }) || el("p", {class: "meta", text: "No match."})];
+}
+
+function notFound(x) { return [el("h2", {text: "Not found"}), el("p", {text: "No entry '" + x + "'."}), el("a", {href: "#/", text: "Back to start"})]; }
+
+function route() {
+  var h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+  var parts = h.split("/"), kind = parts.shift(), rest = parts.join("/");
+  var page = kind === "term" ? termPage(rest) : kind === "category" ? categoryPage(rest)
+    : kind === "search" ? searchPage(rest) : homePage();
+  var main = document.getElementById("main");
+  main.textContent = "";
+  page.forEach(function (n) { if (n) main.appendChild(n); });
+  document.querySelectorAll("nav a.cur").forEach(function (a) { a.classList.remove("cur"); });
+  if (kind === "term") document.querySelectorAll('nav a[data-id]').forEach(function (a) { if (a.getAttribute("data-id") === rest) a.classList.add("cur"); });
+  document.title = (kind === "term" && T[rest] ? T[rest].term + " · " : "") + D.title;
+  window.scrollTo(0, 0);
+}
+
+document.getElementById("home").textContent = D.title;
+document.getElementById("sub").textContent = D.subtitle;
+document.getElementById("search").addEventListener("keydown", function (e) {
+  if (e.key === "Enter" && this.value.trim()) location.hash = "#/search/" + encodeURIComponent(this.value.trim());
+});
+navTree();
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
